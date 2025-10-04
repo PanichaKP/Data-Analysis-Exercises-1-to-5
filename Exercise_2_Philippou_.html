@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Exercise_2_Philippou_</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+<style>
+/* CSS for Markstat 2.0 using Pandoc 2.0 */
+body{padding:14px 28px; max-width:45em;}
+body, table {font-family: Helvetica, Arial, Sans-serif; font-size: 14px; max-width:70em}
+h1, h2, h3, h4 {font-weight: normal; color: #3366cc}
+h1 {font-size: 200%;}
+h2 {font-size: 150%;}
+h3 {font-size: 120%;}
+h4 {font-size: 100%; font-weight:bold}
+img.center {display:block; margin-left:auto; margin-right:auto}
+.small{font-size:8pt;}
+a {color: black;}
+a:visited {color: #808080;}
+a.plain {text-decoration:none;}
+a.plain:hover {text-decoration:underline;}
+.em {font-weight:bold;}
+pre, code {font-family: "lucida console", monospace;}
+pre.stata {font-size:13px; line-height:13px;}
+pre {padding:8px; border:1px solid #c0c0c0; border-radius:8px; background-color:#fdfdfd;}
+code {color:#3366cc; background-color:#fafafa;}
+pre code { color:black; background-color:white}
+/* Added for Pandoc */
+figure > img, div.figure > img {display:block; margin:auto}
+figcaption, p.caption {text-align:center; font-weight:bold; color:#3366cc;}
+h1.title {text-align:center; margin-bottom:0}
+p.author, h2.author {font-style:italic; text-align:center;margin-top:4px;margin-bottom:0}
+p.date, h3.date {text-align:center;margin-top:4px; margin-bottom:0}
+/* Tables*/
+table { margin:auto; border-collapse:collapse; }
+table caption { margin-bottom:1ex;}
+td {padding:0 0 0 0} /* override */
+table:not([class]) th { padding:4px 6px } 
+table:not([class]) td { padding:4px 6px } 
+table:not([class]) thead tr:first-child th {border-top:1px solid black; padding-top:6px}
+table:not([class]) thead tr:last-child  th {padding-bottom:6px}
+table:not([class]) tbody tr:first-child td {border-top:1px solid black; padding-top:6px}
+table:not([class]) tbody tr:last-child  td {padding-bottom:6px;}
+table:not([class]) tbody:last-child tr:last-child td {border-bottom:1px solid black;}
+</style>
+</head>
+<body>
+<h2 id="exercise-2-preparing-the-cps-org-data-19822024">Exercise 2:
+Preparing the CPS ORG Data, 1982–2024</h2>
+<hr />
+<h3 id="plan">Plan</h3>
+<ul>
+<li>to prepare and clean data extracted from ipums which was edited in
+exercise 1.</li>
+</ul>
+<h3 id="preliminaries">Preliminaries</h3>
+<pre class='stata'>. cd "/Users/phony/OneDrive/Documents/ECO_727/Analysis" 
+C:\Users\phony\OneDrive\Documents\ECO_727\Analysis
+
+. global ex=2
+
+. global lname= "Philippou"
+
+. global eyear=2024
+
+. global tcscale=1.5
+
+. macro list eyear tcscale
+eyear:          2024
+tcscale:        1.5
+</pre>
+<h3 id="part-a-use-the-edited-cps-org-data">Part A: Use the Edited
+CPS-ORG Data</h3>
+<pre class='stata'>. use "../Data/CPS ORGs, 1982-2024", clear 
+</pre>
+<p>Here we display the data to provide more context about the
+information saved from exercise 1.</p>
+<pre class='stata'>. describe
+
+Contains data from ../Data/CPS ORGs, 1982-2024.dta
+ Observations:     6,738,088                  
+    Variables:            29                  4 Jan 2025 20:30
+─────────────────────────────────────────────────────────────────────────────
+Variable      Storage   Display    Value
+    name         type    format    label      Variable label
+─────────────────────────────────────────────────────────────────────────────
+year            int     %8.0g                 survey year
+serial          long    %12.0g                household serial number
+month           byte    %8.0g      MONTH      month
+hwtfinl         double  %12.0g                household weight, basic monthly
+cpsid           double  %12.0g                cpsid, household record
+mish            byte    %8.0g      MISH       month in sample, household
+                                                level
+region          byte    %31.0g     REGION     region and division
+pernum          byte    %8.0g                 person number in sample unit
+wtfinl          double  %12.0g                final basic weight
+cpsidv          double  %12.0g                validated longitudinal
+                                                identifier
+cpsidp          double  %12.0g                cpsid, person record
+earnweek2       double  %12.0g     EARNWEEK2
+                                              weekly earnings (rounded)
+hourwage2       double  %12.0g     HOURWAGE2
+                                              hourly wage (rounded)
+age             byte    %8.0g      AGE        age
+sex             byte    %9.0g      SEX        sex
+race            int     %58.0g     RACE       race
+empstat         byte    %34.0g     EMPSTAT    employment status
+occ1950         int     %8.0g      OCC1950    occupation, 1950 basis
+ind1950         int     %8.0g      IND1950    industry, 1950 basis
+classwkr        byte    %35.0g     CLASSWKR   class of worker
+uhrswork1       int     %8.0g      UHRSWORK1
+                                              hours usually worked per week
+                                                at main job
+educ            int     %55.0g     EDUC       educational attainment recode
+earnwt          double  %12.0g                earnings weight
+qearnwee        byte    %8.0g      QEARNWEE   data quality flag for earnweek
+hourwage        double  %12.0g     HOURWAGE   hourly wage
+paidhour        byte    %8.0g      PAIDHOUR   paid by the hour
+union           byte    %36.0g     UNION      union membership
+earnweek        double  %12.0g     EARNWEEK   weekly earnings
+uhrsworkorg     int     %8.0g                 usual hours worked per week,
+                                                outgoing rotation groups
+─────────────────────────────────────────────────────────────────────────────
+Sorted by: 
+
+. summarize
+
+    Variable │        Obs        Mean    Std. dev.       Min        Max
+─────────────┼─────────────────────────────────────────────────────────
+        year │  6,738,088    2002.068    12.10799       1982       2024
+      serial │  6,738,088    34874.83    20278.18          1      74625
+       month │  6,738,088    6.505521    3.450084          1         12
+     hwtfinl │  5,560,511    2223.566    1277.181          0   34716.21
+       cpsid │  6,738,088    2.00e+13    1.21e+11   1.98e+13   2.02e+13
+─────────────┼─────────────────────────────────────────────────────────
+        mish │  6,738,088    6.003526    1.999997          4          8
+      region │  6,738,088    27.35454    10.74259         11         42
+      pernum │  6,738,088    1.679193    .9420621          1         22
+      wtfinl │  6,738,088    2164.166    1271.501      22.24   34716.21
+      cpsidv │  6,738,088    2.00e+14    1.21e+12   1.98e+14   2.02e+14
+─────────────┼─────────────────────────────────────────────────────────
+      cpsidp │  6,738,088    2.00e+13    1.21e+11   1.98e+13   2.02e+13
+   earnweek2 │  6,738,088    1958.853    35654.57          0    1000000
+   hourwage2 │  6,738,088    420.1412    485.9802        .05     999.99
+         age │  6,738,088    39.04488    12.23483         18         64
+         sex │  6,738,088    1.487791    .4998509          1          2
+─────────────┼─────────────────────────────────────────────────────────
+        race │  6,738,088    142.7038    133.6738        100        830
+     empstat │  6,738,088     10.0833    .3995664         10         12
+     occ1950 │  6,738,088    421.1817    267.7166          0        970
+     ind1950 │  6,738,088    676.7314     222.289        105        936
+    classwkr │  6,738,088    22.68014    2.121586         13         28
+─────────────┼─────────────────────────────────────────────────────────
+   uhrswork1 │  6,738,088    78.16546     189.717          0        997
+        educ │  6,738,088    86.05168    23.06105          2        125
+      earnwt │  6,738,088    8652.169    5093.023      90.01   209103.1
+    qearnwee │  4,437,930    1.275338    1.864099          0          4
+    hourwage │  6,545,976    418.8949     485.937        .01     999.99
+─────────────┼─────────────────────────────────────────────────────────
+    paidhour │  6,738,088    1.587672    .4922536          1          2
+       union │  6,517,390     1.17223     .419873          0          3
+    earnweek │  6,545,976    676.4486    646.6187        .01    9999.99
+ uhrsworkorg │  5,560,511    494.6838    480.6063          1        999
+
+. list in 1/5 
+
+     ┌────────┬──────────┬───────────┬───────────┬───────────────┬─────────┐
+  1. │  year  │  serial  │    month  │  hwtfinl  │        cpsid  │   mish  │
+     │  1982  │       5  │  january  │        .  │  1.98110e+13  │   four  │
+     ├────────┴──────────┴───────────┴-┬─────────┼──────────┬────┴─────────┤
+     │                          region │ pernum  │  wtfinl  │      cpsidv  │
+     │ 22. west north central division │      1  │ 1009.79  │ 1.98110e+14  │
+     ├─────────────┬──────────┬────────┴-┬──────┬┴──────────┴┬─────────────┤
+     │      cpsidp │ earnwe~2 │ hourwa~2 │ age  │       sex  │       race  │
+     │ 1.98110e+13 │      800 │   999.99 │  52  │   1. male  │ 100. white  │
+     ├─────────────┴┬─────────┴-┬────────┴--┬───┴────────────┴─────────────┤
+     │     empstat  │  occ1950  │  ind1950  │                    classwkr  │
+     │ 10. at work  │ managers  │  welfare  │    21. wage/salary, private  │
+     ├──────────┬───┴───────────┴──────────┬┴────────┬──────────┬──────────┤
+     │ uhrswo~1 │                     educ │  earnwt │ qearnwee │ hourwage │
+     │       60 │ 122. 6+ years of college │ 4117.09 │        . │   999.99 │
+     ├──────────┴──────┬──────────────┬────┴─────────┴--┬───────┴──────────┤
+     │    paidhour     │    union     │    earnweek     │     uhrswo~g     │
+     │          no     │        .     │         800     │            .     │
+     └─────────────────┴──────────────┴─────────────────┴──────────────────┘
+
+     ┌────────┬──────────┬───────────┬───────────┬───────────────┬─────────┐
+  2. │  year  │  serial  │    month  │  hwtfinl  │        cpsid  │   mish  │
+     │  1982  │       5  │  january  │        .  │  1.98110e+13  │   four  │
+     ├────────┴──────────┴───────────┴-┬─────────┼──────────┬────┴─────────┤
+     │                          region │ pernum  │  wtfinl  │      cpsidv  │
+     │ 22. west north central division │      2  │  1080.6  │ 1.98110e+14  │
+     ├─────────────┬──────────┬────────┴-┬──────┬┴──────────┴┬─────────────┤
+     │      cpsidp │ earnwe~2 │ hourwa~2 │ age  │       sex  │       race  │
+     │ 1.98110e+13 │      350 │   999.99 │  46  │ 2. female  │ 100. white  │
+     ├─────────────┴┬─────────┴-┬────────┴--┬───┴────────────┴─────────────┤
+     │     empstat  │  occ1950  │  ind1950  │                    classwkr  │
+     │ 10. at work  │ teachers  │ educatio  │ 24. wage/salary, government  │
+     ├──────────┬───┴───────────┴──────────┬┴────────┬──────────┬──────────┤
+     │ uhrswo~1 │                     educ │  earnwt │ qearnwee │ hourwage │
+     │       40 │ 122. 6+ years of college │ 4377.56 │        . │   999.99 │
+     ├──────────┴──────┬──────────────┬────┴─────────┴--┬───────┴──────────┤
+     │    paidhour     │    union     │    earnweek     │     uhrswo~g     │
+     │          no     │        .     │         350     │            .     │
+     └─────────────────┴──────────────┴─────────────────┴──────────────────┘
+
+     ┌────────┬──────────┬───────────┬───────────┬───────────────┬─────────┐
+  3. │  year  │  serial  │    month  │  hwtfinl  │        cpsid  │   mish  │
+     │  1982  │       7  │  january  │        .  │  1.98110e+13  │   four  │
+     ├────────┴──────────┴───────────┴-┬─────────┼──────────┬────┴─────────┤
+     │                          region │ pernum  │  wtfinl  │      cpsidv  │
+     │            42. pacific division │      2  │ 1761.78  │ 1.98110e+14  │
+     ├─────────────┬──────────┬────────┴-┬──────┬┴──────────┴┬─────────────┤
+     │      cpsidp │ earnwe~2 │ hourwa~2 │ age  │       sex  │       race  │
+     │ 1.98110e+13 │      676 │   999.99 │  36  │ 2. female  │ 100. white  │
+     ├─────────────┴┬─────────┴-┬────────┴--┬───┴────────────┴─────────────┤
+     │     empstat  │  occ1950  │  ind1950  │                    classwkr  │
+     │ 10. at work  │ professi  │ miscella  │    21. wage/salary, private  │
+     ├──────────┬───┴───────────┴──────────┬┴────────┬──────────┬──────────┤
+     │ uhrswo~1 │                     educ │  earnwt │ qearnwee │ hourwage │
+     │       40 │  121. 5 years of college │ 6998.68 │        . │   999.99 │
+     ├──────────┴──────┬──────────────┬────┴─────────┴--┬───────┴──────────┤
+     │    paidhour     │    union     │    earnweek     │     uhrswo~g     │
+     │          no     │        .     │         675     │            .     │
+     └─────────────────┴──────────────┴─────────────────┴──────────────────┘
+
+     ┌────────┬──────────┬───────────┬───────────┬───────────────┬─────────┐
+  4. │  year  │  serial  │    month  │  hwtfinl  │        cpsid  │   mish  │
+     │  1982  │      10  │  january  │        .  │  1.98010e+13  │  eight  │
+     ├────────┴──────────┴───────────┴-┬─────────┼──────────┬────┴─────────┤
+     │                          region │ pernum  │  wtfinl  │      cpsidv  │
+     │     31. south atlantic division │      1  │ 1727.47  │ 1.98010e+14  │
+     ├─────────────┬──────────┬────────┴-┬──────┬┴──────────┴┬─────────────┤
+     │      cpsidp │ earnwe~2 │ hourwa~2 │ age  │       sex  │       race  │
+     │ 1.98010e+13 │      580 │   999.99 │  42  │   1. male  │ 100. white  │
+     ├─────────────┴┬─────────┴-┬────────┴--┬───┴────────────┴─────────────┤
+     │     empstat  │  occ1950  │  ind1950  │                    classwkr  │
+     │ 10. at work  │ insuranc  │ insuranc  │    21. wage/salary, private  │
+     ├──────────┬───┴───────────┴──────────┬┴────────┬──────────┬──────────┤
+     │ uhrswo~1 │                     educ │  earnwt │ qearnwee │ hourwage │
+     │       38 │ 122. 6+ years of college │ 7003.06 │        . │   999.99 │
+     ├──────────┴──────┬──────────────┬────┴─────────┴--┬───────┴──────────┤
+     │    paidhour     │    union     │    earnweek     │     uhrswo~g     │
+     │          no     │        .     │         580     │            .     │
+     └─────────────────┴──────────────┴─────────────────┴──────────────────┘
+
+     ┌────────┬──────────┬───────────┬───────────┬───────────────┬─────────┐
+  5. │  year  │  serial  │    month  │  hwtfinl  │        cpsid  │   mish  │
+     │  1982  │      10  │  january  │        .  │  1.98010e+13  │  eight  │
+     ├────────┴──────────┴───────────┴-┬─────────┼──────────┬────┴─────────┤
+     │                          region │ pernum  │  wtfinl  │      cpsidv  │
+     │     31. south atlantic division │      2  │ 1587.88  │ 1.98010e+14  │
+     ├─────────────┬──────────┬────────┴-┬──────┬┴──────────┴┬─────────────┤
+     │      cpsidp │ earnwe~2 │ hourwa~2 │ age  │       sex  │       race  │
+     │ 1.98010e+13 │      800 │    16.06 │  39  │ 2. female  │ 100. white  │
+     ├─────────────┴┬─────────┴-┬────────┴--┬───┴────────────┴─────────────┤
+     │     empstat  │  occ1950  │  ind1950  │                    classwkr  │
+     │ 10. at work  │ technici  │  medical  │    21. wage/salary, private  │
+     ├──────────┬───┴───────────┴──────────┬┴────────┬──────────┬──────────┤
+     │ uhrswo~1 │                     educ │  earnwt │ qearnwee │ hourwage │
+     │       45 │  110. 4 years of college │ 6307.86 │        . │       17 │
+     ├──────────┴──────┬──────────────┬────┴─────────┴--┬───────┴──────────┤
+     │    paidhour     │    union     │    earnweek     │     uhrswo~g     │
+     │         yes     │        .     │         800     │            .     │
+     └─────────────────┴──────────────┴─────────────────┴──────────────────┘
+
+. tabulate race
+
+                                   race │      Freq.     Percent        Cum.
+────────────────────────────────────────┼───────────────────────────────────
+                             100. white │  5,669,362       84.14       84.14
+                             200. black │    647,759        9.61       93.75
+      300. american indian/aleut/eskimo │     56,015        0.83       94.58
+         650. asian or pacific islander │     80,330        1.19       95.78
+                        651. asian only │    168,441        2.50       98.28
+    652. hawaiian/pacific islander only │     14,635        0.22       98.49
+        700. other (single) race, n.e.c │     45,931        0.68       99.17
+                       801. white-black │     11,088        0.16       99.34
+             802. white-american indian │     20,999        0.31       99.65
+                       803. white-asian │      9,442        0.14       99.79
+   804. white-hawaiian/pacific islander │      2,740        0.04       99.83
+             805. black-american indian │      2,492        0.04       99.87
+                       806. black-asian │        758        0.01       99.88
+   807. black-hawaiian/pacific islander │        208        0.00       99.88
+             808. american indian-asian │        190        0.00       99.89
+   809. asian-hawaiian/pacific islander │      2,667        0.04       99.93
+       810. white-black-american indian │      1,528        0.02       99.95
+                 811. white-black-asian │        213        0.00       99.95
+       812. white-american indian-asian │        252        0.00       99.95
+813. white-asian-hawaiian/pacific islan │      2,209        0.03       99.99
+ 814. white-black-american indian-asian │         74        0.00       99.99
+815. american indian-hawaiian/pacific i │         50        0.00       99.99
+816. white-black--hawaiian/pacific isla │         50        0.00       99.99
+817. white-american indian-hawaiian/pac │         77        0.00       99.99
+       818. black-american indian-asian │         22        0.00       99.99
+819. white-american indian-asian-hawaii │         17        0.00       99.99
+   820. two or three races, unspecified │        356        0.01      100.00
+   830. four or five races, unspecified │        183        0.00      100.00
+────────────────────────────────────────┼───────────────────────────────────
+                                  Total │  6,738,088      100.00
+</pre>
+<p>We drop variables that are not needed in this data set.</p>
+<pre class='stata'>. drop serial cpsid cpsidp pernum hwtfinl wtfinl
+</pre>
+<h3 id="part-b-prepare-the-data">Part B: Prepare the Data</h3>
+<p>In some cases, variables with missing observations are not recorded
+as missing with the ‘.’ notation. Instead, they are recorded as numbers.
+We must recode these missing variable codes as the’.’ notation. The
+codes for each variable is obtained from the IPUMS codebook. Variables
+with missing observations are also found from the “codebook” command
+within stata interface. Some commands below (bottom two) show that there
+are zero changes made, meaning any missing observations they may have
+were already recorded in the data as missing.</p>
+<pre class='stata'>. replace hourwage=. if hourwage==999.99 
+(2,693,538 real changes made, 2,693,538 to missing)
+
+. replace earnweek=. if earnweek==9999.99
+(8,572 real changes made, 8,572 to missing)
+
+. replace union=. if union==0
+(53 real changes made, 53 to missing)
+
+. replace earnweek2=. if earnweek2==999999.99
+(8,586 real changes made, 8,586 to missing)
+
+. replace hourwage2=. if hourwage2==999.99
+(2,779,881 real changes made, 2,779,881 to missing)
+
+. replace uhrsworkorg=. if inlist(uhrsworkorg, 998, 999)
+(2,646,162 real changes made, 2,646,162 to missing)
+
+. replace region=. if region==97
+(0 real changes made)
+
+. replace educ=. if inlist(educ, 0, 1, 999)
+(0 real changes made)
+</pre>
+<p>Now we generate a female dummy variable. First we tablulate the
+variable <em>sex</em> with the number labels to show how we should
+generate <em>female</em>. Since the male label has number label of 1,
+and female has the number label of 2, we generate the dummy as shown
+below. 2-1=1, 1 represents female. 1-1=0, 0 represents not-female,
+therefore it represents male. We tabulate to confirm that the dummy is
+generated correctly.</p>
+<pre class='stata'>. numlabel SEX, add
+(no value label to be modified)
+
+. tabulate sex
+
+        sex │      Freq.     Percent        Cum.
+────────────┼───────────────────────────────────
+    1. male │  3,451,312       51.22       51.22
+  2. female │  3,286,776       48.78      100.00
+────────────┼───────────────────────────────────
+      Total │  6,738,088      100.00
+
+. generate female=sex-1
+
+. drop sex
+
+. order female, before(race)
+
+. tab female
+
+     female │      Freq.     Percent        Cum.
+────────────┼───────────────────────────────────
+          0 │  3,451,312       51.22       51.22
+          1 │  3,286,776       48.78      100.00
+────────────┼───────────────────────────────────
+      Total │  6,738,088      100.00
+</pre>
+<p>Here we recode paidhour as a dummy variable, similar to the logic of
+the <em>female</em> dummy, except we don’t generate a new variable.
+Simply replaced it to have the values of 0 and 1. 1 being yes, paid by
+the hour. 0 being no, not paid by the hour</p>
+<pre class='stata'>. numlabel PAIDHOUR, add
+
+. tabulate paidhour
+
+  paid by the │
+         hour │      Freq.     Percent        Cum.
+──────────────┼───────────────────────────────────
+        1. no │  2,778,301       41.23       41.23
+       2. yes │  3,959,787       58.77      100.00
+──────────────┼───────────────────────────────────
+        Total │  6,738,088      100.00
+
+. replace paidhour=paidhour-1
+(6,738,088 real changes made)
+
+. order paidhour, before(union)
+
+. tabulate paidhour, nolabel
+
+paid by the │
+       hour │      Freq.     Percent        Cum.
+────────────┼───────────────────────────────────
+          0 │  2,778,301       41.23       41.23
+          1 │  3,959,787       58.77      100.00
+────────────┼───────────────────────────────────
+      Total │  6,738,088      100.00
+</pre>
+<h4 id="recode-variables-for-consistency-across-years">Recode Variables
+for Consistency Across Years</h4>
+<p>The way racial demographics was recorded changed since the year 2003.
+It was recorded with more details so it was not consistent with the
+method prior to 2003. We recode it to be consistent across all years.
+Here we combine ‘Asian only’ and ‘Hawaiian/Pacific Islander only’ back
+to ‘Asian or Pacific Islander’. We do a similar thing to other
+races.</p>
+<pre class='stata'>. replace race=650 if inlist(race, 651, 652) &amp; year>=2003
+(183,076 real changes made)
+
+. replace race=700 if inlist(race, 800, 830) &amp; year>=2003 
+(183 real changes made)
+
+. tab year race, missing
+
+    survey │                    race
+      year │ 100. whit  200. blac  300. amer  650. asia │     Total
+───────────┼────────────────────────────────────────────┼──────────
+      1982 │   146,627     14,669          0          0 │   166,650 
+      1983 │   145,099     14,722          0          0 │   165,175 
+      1984 │   147,612     15,322          0          0 │   168,451 
+      1985 │   150,014     16,027          0          0 │   171,614 
+      1986 │   148,277     16,274          0          0 │   170,266 
+      1987 │   148,758     16,685          0          0 │   171,247 
+      1988 │   142,956     15,764          0          0 │   164,174 
+      1989 │   145,665     15,917      1,274      4,420 │   167,612 
+      1990 │   152,628     16,739      1,331      5,130 │   176,255 
+      1991 │   148,002     16,077      1,375      5,303 │   171,296 
+      1992 │   145,775     15,758      1,403      5,414 │   168,960 
+      1993 │   142,959     15,843      1,539      5,551 │   166,714 
+      1994 │   138,455     15,509      1,525      5,464 │   162,745 
+      1995 │   136,838     15,731      1,463      5,595 │   162,261 
+      1996 │   123,995     13,979      1,531      5,298 │   144,803 
+      1997 │   125,932     14,384      1,635      5,589 │   147,540 
+      1998 │   126,956     14,662      1,720      5,940 │   149,278 
+      1999 │   128,952     14,992      1,641      5,886 │   151,471 
+      2000 │   129,688     15,324      1,783      6,280 │   153,075 
+      2001 │   142,204     16,483      2,039      7,125 │   167,851 
+      2002 │   148,990     16,602      2,111      7,335 │   175,038 
+      2003 │   145,295     15,683      1,595      6,711 │   171,861 
+      2004 │   142,104     15,286      1,764      6,877 │   168,874 
+      2005 │   142,662     15,269      1,643      7,221 │   169,927 
+      2006 │   141,472     15,592      1,549      7,565 │   169,196 
+      2007 │   139,499     15,869      1,610      7,784 │   167,451 
+      2008 │   137,551     15,604      1,606      8,036 │   165,354 
+      2009 │   133,797     14,824      1,428      8,018 │   160,565 
+      2010 │   131,687     15,195      1,393      8,110 │   158,913 
+      2011 │   129,996     14,776      1,418      8,451 │   157,142 
+      2012 │   128,888     14,837      1,453      8,815 │   156,392 
+      2013 │   127,904     14,918      1,433      9,036 │   155,715 
+      2014 │   128,025     15,409      1,482      9,029 │   156,511 
+      2015 │   125,029     16,147      1,744      9,143 │   154,485 
+      2016 │   124,596     16,208      1,843      9,444 │   154,467 
+      2017 │   122,430     15,861      1,736      9,519 │   152,074 
+      2018 │   119,304     15,161      1,660      9,419 │   148,197 
+      2019 │   114,973     14,539      1,620      9,177 │   142,895 
+      2020 │    99,416     12,234      1,381      7,924 │   123,053 
+      2021 │    98,674     12,671      1,401      8,401 │   123,429 
+      2022 │    94,546     12,223      1,364      8,494 │   118,926 
+      2023 │    91,429     11,661      1,328      8,156 │   114,984 
+      2024 │    83,703     10,329      1,194      7,746 │   105,201 
+───────────┼────────────────────────────────────────────┼──────────
+     Total │ 5,669,362    647,759     56,015    263,406 │ 6,738,088 
+
+
+    survey │                    race
+      year │ 700. othe  801. whit  802. whit  803. whit │     Total
+───────────┼────────────────────────────────────────────┼──────────
+      1982 │     5,354          0          0          0 │   166,650 
+      1983 │     5,354          0          0          0 │   165,175 
+      1984 │     5,517          0          0          0 │   168,451 
+      1985 │     5,573          0          0          0 │   171,614 
+      1986 │     5,715          0          0          0 │   170,266 
+      1987 │     5,804          0          0          0 │   171,247 
+      1988 │     5,454          0          0          0 │   164,174 
+      1989 │       336          0          0          0 │   167,612 
+      1990 │       427          0          0          0 │   176,255 
+      1991 │       539          0          0          0 │   171,296 
+      1992 │       610          0          0          0 │   168,960 
+      1993 │       822          0          0          0 │   166,714 
+      1994 │     1,792          0          0          0 │   162,745 
+      1995 │     2,634          0          0          0 │   162,261 
+      1996 │         0          0          0          0 │   144,803 
+      1997 │         0          0          0          0 │   147,540 
+      1998 │         0          0          0          0 │   149,278 
+      1999 │         0          0          0          0 │   151,471 
+      2000 │         0          0          0          0 │   153,075 
+      2001 │         0          0          0          0 │   167,851 
+      2002 │         0          0          0          0 │   175,038 
+      2003 │         7        283      1,387        277 │   171,861 
+      2004 │        14        288      1,547        318 │   168,874 
+      2005 │        14        332      1,523        406 │   169,927 
+      2006 │        13        348      1,407        409 │   169,196 
+      2007 │        11        336      1,209        413 │   167,451 
+      2008 │         9        390      1,078        381 │   165,354 
+      2009 │        11        418      1,019        395 │   160,565 
+      2010 │        10        442      1,002        416 │   158,913 
+      2011 │         8        462        945        397 │   157,142 
+      2012 │         6        469        895        421 │   156,392 
+      2013 │        10        488        878        445 │   155,715 
+      2014 │         4        557        870        436 │   156,511 
+      2015 │         9        537        812        433 │   154,485 
+      2016 │         7        560        768        420 │   154,467 
+      2017 │         3        604        863        450 │   152,074 
+      2018 │         6        672        912        481 │   148,197 
+      2019 │         3        717        783        512 │   142,895 
+      2020 │         0        594        614        437 │   123,053 
+      2021 │         6        638        668        470 │   123,429 
+      2022 │         9        641        614        496 │   118,926 
+      2023 │        13        660        618        549 │   114,984 
+      2024 │        10        652        587        480 │   105,201 
+───────────┼────────────────────────────────────────────┼──────────
+     Total │    46,114     11,088     20,999      9,442 │ 6,738,088 
+
+
+    survey │                    race
+      year │ 804. whit  805. blac  806. blac  807. blac │     Total
+───────────┼────────────────────────────────────────────┼──────────
+      1982 │         0          0          0          0 │   166,650 
+      1983 │         0          0          0          0 │   165,175 
+      1984 │         0          0          0          0 │   168,451 
+      1985 │         0          0          0          0 │   171,614 
+      1986 │         0          0          0          0 │   170,266 
+      1987 │         0          0          0          0 │   171,247 
+      1988 │         0          0          0          0 │   164,174 
+      1989 │         0          0          0          0 │   167,612 
+      1990 │         0          0          0          0 │   176,255 
+      1991 │         0          0          0          0 │   171,296 
+      1992 │         0          0          0          0 │   168,960 
+      1993 │         0          0          0          0 │   166,714 
+      1994 │         0          0          0          0 │   162,745 
+      1995 │         0          0          0          0 │   162,261 
+      1996 │         0          0          0          0 │   144,803 
+      1997 │         0          0          0          0 │   147,540 
+      1998 │         0          0          0          0 │   149,278 
+      1999 │         0          0          0          0 │   151,471 
+      2000 │         0          0          0          0 │   153,075 
+      2001 │         0          0          0          0 │   167,851 
+      2002 │         0          0          0          0 │   175,038 
+      2003 │       126        129         18          5 │   171,861 
+      2004 │       155        142         14          3 │   168,874 
+      2005 │       180        172         23          7 │   169,927 
+      2006 │       185        153         28         16 │   169,196 
+      2007 │       143        109         28         10 │   167,451 
+      2008 │       133         95         33          3 │   165,354 
+      2009 │       130        100         27          5 │   160,565 
+      2010 │       113        101         37         12 │   158,913 
+      2011 │       116        109         31         15 │   157,142 
+      2012 │       130        120         41         13 │   156,392 
+      2013 │       111        107         43          7 │   155,715 
+      2014 │       130        142         39         11 │   156,511 
+      2015 │       122        147         45          9 │   154,485 
+      2016 │       130        101         42         11 │   154,467 
+      2017 │       133        130         34         10 │   152,074 
+      2018 │       124        117         38         11 │   148,197 
+      2019 │       108        119         42          6 │   142,895 
+      2020 │        88         85         27          7 │   123,053 
+      2021 │        86         75         43          8 │   123,429 
+      2022 │       103         82         43         11 │   118,926 
+      2023 │       104         93         38         17 │   114,984 
+      2024 │        90         64         44         11 │   105,201 
+───────────┼────────────────────────────────────────────┼──────────
+     Total │     2,740      2,492        758        208 │ 6,738,088 
+
+
+    survey │                    race
+      year │ 808. amer  809. asia  810. whit  811. whit │     Total
+───────────┼────────────────────────────────────────────┼──────────
+      1982 │         0          0          0          0 │   166,650 
+      1983 │         0          0          0          0 │   165,175 
+      1984 │         0          0          0          0 │   168,451 
+      1985 │         0          0          0          0 │   171,614 
+      1986 │         0          0          0          0 │   170,266 
+      1987 │         0          0          0          0 │   171,247 
+      1988 │         0          0          0          0 │   164,174 
+      1989 │         0          0          0          0 │   167,612 
+      1990 │         0          0          0          0 │   176,255 
+      1991 │         0          0          0          0 │   171,296 
+      1992 │         0          0          0          0 │   168,960 
+      1993 │         0          0          0          0 │   166,714 
+      1994 │         0          0          0          0 │   162,745 
+      1995 │         0          0          0          0 │   162,261 
+      1996 │         0          0          0          0 │   144,803 
+      1997 │         0          0          0          0 │   147,540 
+      1998 │         0          0          0          0 │   149,278 
+      1999 │         0          0          0          0 │   151,471 
+      2000 │         0          0          0          0 │   153,075 
+      2001 │         0          0          0          0 │   167,851 
+      2002 │         0          0          0          0 │   175,038 
+      2003 │        12        125         61          6 │   171,861 
+      2004 │        12        133         50          4 │   168,874 
+      2005 │         5        174         71          6 │   169,927 
+      2006 │         3        191         67          4 │   169,196 
+      2007 │         8        177         74          2 │   167,451 
+      2008 │        13        183         73          1 │   165,354 
+      2009 │         2        142         81          7 │   160,565 
+      2010 │         8        121         67          7 │   158,913 
+      2011 │        11        155         55          5 │   157,142 
+      2012 │         6         96         54          6 │   156,392 
+      2013 │         6        118         82          8 │   155,715 
+      2014 │        12        128         73         13 │   156,511 
+      2015 │         7         92         87          7 │   154,485 
+      2016 │         6        115         93          7 │   154,467 
+      2017 │        11         96         92          9 │   152,074 
+      2018 │        10         86         77         13 │   148,197 
+      2019 │         6         84         76         12 │   142,895 
+      2020 │        10         70         53         15 │   123,053 
+      2021 │        11         76         56         19 │   123,429 
+      2022 │         9        106         53         24 │   118,926 
+      2023 │        11        104         75         19 │   114,984 
+      2024 │        11         95         58         19 │   105,201 
+───────────┼────────────────────────────────────────────┼──────────
+     Total │       190      2,667      1,528        213 │ 6,738,088 
+
+
+    survey │                    race
+      year │ 812. whit  813. whit  814. whit  815. amer │     Total
+───────────┼────────────────────────────────────────────┼──────────
+      1982 │         0          0          0          0 │   166,650 
+      1983 │         0          0          0          0 │   165,175 
+      1984 │         0          0          0          0 │   168,451 
+      1985 │         0          0          0          0 │   171,614 
+      1986 │         0          0          0          0 │   170,266 
+      1987 │         0          0          0          0 │   171,247 
+      1988 │         0          0          0          0 │   164,174 
+      1989 │         0          0          0          0 │   167,612 
+      1990 │         0          0          0          0 │   176,255 
+      1991 │         0          0          0          0 │   171,296 
+      1992 │         0          0          0          0 │   168,960 
+      1993 │         0          0          0          0 │   166,714 
+      1994 │         0          0          0          0 │   162,745 
+      1995 │         0          0          0          0 │   162,261 
+      1996 │         0          0          0          0 │   144,803 
+      1997 │         0          0          0          0 │   147,540 
+      1998 │         0          0          0          0 │   149,278 
+      1999 │         0          0          0          0 │   151,471 
+      2000 │         0          0          0          0 │   153,075 
+      2001 │         0          0          0          0 │   167,851 
+      2002 │         0          0          0          0 │   175,038 
+      2003 │         7          9          2          0 │   171,861 
+      2004 │        10         83          0          0 │   168,874 
+      2005 │        12        184          0          0 │   169,927 
+      2006 │        10        158          7          0 │   169,196 
+      2007 │        20        122          4          0 │   167,451 
+      2008 │        19        132          1          0 │   165,354 
+      2009 │         9        141          1          0 │   160,565 
+      2010 │        16        162          3          0 │   158,913 
+      2011 │        12        157          2          0 │   157,142 
+      2012 │         9        106          4          3 │   156,392 
+      2013 │        10         90          5          4 │   155,715 
+      2014 │        12        110          6          8 │   156,511 
+      2015 │         7         86          5          2 │   154,485 
+      2016 │         8         90          5          0 │   154,467 
+      2017 │        10         69          0          1 │   152,074 
+      2018 │        14         70          7          3 │   148,197 
+      2019 │        19         74          7          4 │   142,895 
+      2020 │        11         65          3          3 │   123,053 
+      2021 │        10         80          2          6 │   123,429 
+      2022 │        11         68          7          3 │   118,926 
+      2023 │         9         69          2          8 │   114,984 
+      2024 │         7         84          1          5 │   105,201 
+───────────┼────────────────────────────────────────────┼──────────
+     Total │       252      2,209         74         50 │ 6,738,088 
+
+
+    survey │                    race
+      year │ 816. whit  817. whit  818. blac  819. whit │     Total
+───────────┼────────────────────────────────────────────┼──────────
+      1982 │         0          0          0          0 │   166,650 
+      1983 │         0          0          0          0 │   165,175 
+      1984 │         0          0          0          0 │   168,451 
+      1985 │         0          0          0          0 │   171,614 
+      1986 │         0          0          0          0 │   170,266 
+      1987 │         0          0          0          0 │   171,247 
+      1988 │         0          0          0          0 │   164,174 
+      1989 │         0          0          0          0 │   167,612 
+      1990 │         0          0          0          0 │   176,255 
+      1991 │         0          0          0          0 │   171,296 
+      1992 │         0          0          0          0 │   168,960 
+      1993 │         0          0          0          0 │   166,714 
+      1994 │         0          0          0          0 │   162,745 
+      1995 │         0          0          0          0 │   162,261 
+      1996 │         0          0          0          0 │   144,803 
+      1997 │         0          0          0          0 │   147,540 
+      1998 │         0          0          0          0 │   149,278 
+      1999 │         0          0          0          0 │   151,471 
+      2000 │         0          0          0          0 │   153,075 
+      2001 │         0          0          0          0 │   167,851 
+      2002 │         0          0          0          0 │   175,038 
+      2003 │         0          0          0          0 │   171,861 
+      2004 │         0          0          0          0 │   168,874 
+      2005 │         0          0          0          0 │   169,927 
+      2006 │         0          0          0          0 │   169,196 
+      2007 │         0          0          0          0 │   167,451 
+      2008 │         0          0          0          0 │   165,354 
+      2009 │         0          0          0          0 │   160,565 
+      2010 │         0          0          0          0 │   158,913 
+      2011 │         0          0          0          0 │   157,142 
+      2012 │         4          8          1          0 │   156,392 
+      2013 │         2          6          0          1 │   155,715 
+      2014 │         3          3          2          3 │   156,511 
+      2015 │         0          7          3          1 │   154,485 
+      2016 │         2          6          3          0 │   154,467 
+      2017 │         3          4          0          1 │   152,074 
+      2018 │         3          4          1          2 │   148,197 
+      2019 │         2          7          1          1 │   142,895 
+      2020 │         5          7          2          0 │   123,053 
+      2021 │         9          5          5          2 │   123,429 
+      2022 │         9          6          1          3 │   118,926 
+      2023 │         6          9          3          2 │   114,984 
+      2024 │         2          5          0          1 │   105,201 
+───────────┼────────────────────────────────────────────┼──────────
+     Total │        50         77         22         17 │ 6,738,088 
+
+
+    survey │    race
+      year │ 820. two  │     Total
+───────────┼───────────┼──────────
+      1982 │         0 │   166,650 
+      1983 │         0 │   165,175 
+      1984 │         0 │   168,451 
+      1985 │         0 │   171,614 
+      1986 │         0 │   170,266 
+      1987 │         0 │   171,247 
+      1988 │         0 │   164,174 
+      1989 │         0 │   167,612 
+      1990 │         0 │   176,255 
+      1991 │         0 │   171,296 
+      1992 │         0 │   168,960 
+      1993 │         0 │   166,714 
+      1994 │         0 │   162,745 
+      1995 │         0 │   162,261 
+      1996 │         0 │   144,803 
+      1997 │         0 │   147,540 
+      1998 │         0 │   149,278 
+      1999 │         0 │   151,471 
+      2000 │         0 │   153,075 
+      2001 │         0 │   167,851 
+      2002 │         0 │   175,038 
+      2003 │       123 │   171,861 
+      2004 │        70 │   168,874 
+      2005 │        23 │   169,927 
+      2006 │        19 │   169,196 
+      2007 │        23 │   167,451 
+      2008 │        13 │   165,354 
+      2009 │        10 │   160,565 
+      2010 │        11 │   158,913 
+      2011 │        21 │   157,142 
+      2012 │         7 │   156,392 
+      2013 │         3 │   155,715 
+      2014 │         4 │   156,511 
+      2015 │         4 │   154,485 
+      2016 │         2 │   154,467 
+      2017 │         5 │   152,074 
+      2018 │         2 │   148,197 
+      2019 │         3 │   142,895 
+      2020 │         2 │   123,053 
+      2021 │         7 │   123,429 
+      2022 │         0 │   118,926 
+      2023 │         1 │   114,984 
+      2024 │         3 │   105,201 
+───────────┼───────────┼──────────
+     Total │       356 │ 6,738,088 
+</pre>
+<p>Before 1991, the data for education was recorded as the highest grade
+of school or year of college completed. After that, in 1992 and beyond,
+the data of highest degree or diploma attained was recorded. We recode
+this inconsistency in <em>educ</em> by generating a new variable
+<em>grade</em> for consistency across years</p>
+<pre class='stata'>. generate grade=.
+(6,738,088 missing values generated)
+</pre>
+<p>1982-1991</p>
+<pre class='stata'>. replace grade=0 if educ==2 &amp; year&lt;=1991 // none or preschool
+(3,693 real changes made)
+
+. replace grade=1 if educ==11 &amp; year&lt;=1991
+(827 real changes made)
+
+. replace grade=2 if educ==12 &amp; year&lt;=1991
+(2,023 real changes made)
+
+. replace grade=3 if educ==13 &amp; year&lt;=1991
+(3,228 real changes made)
+
+. replace grade=4 if educ==14 &amp; year&lt;=1991
+(4,010 real changes made)
+
+. replace grade=5 if educ==21 &amp; year&lt;=1991
+(5,261 real changes made)
+
+. replace grade=6  if educ==22 &amp; year&lt;=1991
+(13,252 real changes made)
+
+. replace grade=7  if educ==31 &amp; year&lt;=1991
+(11,324 real changes made)
+
+. replace grade=8  if educ==32 &amp; year&lt;=1991
+(37,861 real changes made)
+
+. replace grade=9  if educ==40 &amp; year&lt;=1991
+(38,411 real changes made)
+
+. replace grade=10 if educ==50 &amp; year&lt;=1991
+(56,240 real changes made)
+
+. replace grade=11 if educ==60 &amp; year&lt;=1991
+(60,845 real changes made)
+
+. replace grade=12 if (educ==72 | educ==73) &amp; year&lt;=1991 // 72 is `diploma un
+> clear'
+(704,348 real changes made)
+
+. replace grade=13 if educ==80 &amp; year&lt;=1991
+(134,820 real changes made)
+
+. replace grade=14 if educ==90 &amp; year&lt;=1991
+(168,063 real changes made)
+
+. replace grade=15 if educ==100 &amp; year&lt;=1991
+(63,319 real changes made)
+
+. replace grade=16 if educ==110 &amp; year&lt;=1991
+(229,636 real changes made)
+
+. replace grade=17 if educ==121 &amp; year&lt;=1991
+(45,334 real changes made)
+
+. replace grade=18 if educ==122 &amp; year&lt;=1991
+(110,245 real changes made)
+</pre>
+<p>1992-2024</p>
+<pre class='stata'>. replace grade=0   if educ==2  &amp; year>=1992
+(8,229 real changes made)
+
+. replace grade=2.5 if educ==10 &amp; year>=1992 // grades 1-4
+(21,107 real changes made)
+
+. replace grade=5.5 if educ==20 &amp; year>=1992 // grades 5-6
+(49,851 real changes made)
+
+. replace grade=7.5 if educ==30 &amp; year>=1992 // grades 7-8
+(50,759 real changes made)
+
+. replace grade=9   if educ==40 &amp; year>=1992 // grade 9
+(56,283 real changes made)
+
+. replace grade=10  if educ==50 &amp; year>=1992 // grade 10
+(73,186 real changes made)
+
+. replace grade=11  if educ==60 &amp; year>=1992 // grade 11
+(111,530 real changes made)
+
+. replace grade=12  if (educ==71 | educ==73) &amp; year>=1992 // 71 is `no diplom
+> a'
+(1,558,364 real changes made)
+
+. replace grade=13  if educ==81 &amp; year>=1992 // some college, no degree
+(977,528 real changes made)
+
+. replace grade=14  if (educ==91 | educ==92) &amp; year>=1992 // academic or voca
+> tional associate's degree
+(510,086 real changes made)
+
+. replace grade=16  if educ==111 &amp; year>=1992
+(1,072,281 real changes made)
+
+. replace grade=18  if inlist(educ, 123, 124, 125) &amp; year>=1992
+(556,144 real changes made)
+
+. order grade, before(educ)
+</pre>
+<p>Now, for <em>occupation</em> which fixes the inconsistency of
+<em>occ1950</em> across years.</p>
+<pre class='stata'>. generate occupation=.
+(6,738,088 missing values generated)
+</pre>
+<p>1982-2024</p>
+<pre class='stata'>. replace occupation=1 if inrange(occ1950, 000, 099) &amp; inrange(year, 1982, $e
+> year) // professional, technical
+(1,637,521 real changes made)
+
+. replace occupation=2 if inrange(occ1950, 100, 290) &amp; inrange(year, 1982, $e
+> year) // managers, officials, propreitors
+(850,339 real changes made)
+
+. replace occupation = 3 if inrange(occ1950, 300, 390) &amp; inrange(year, 1982, 
+> $eyear) // clerical, kindred
+(1,219,267 real changes made)
+
+. replace occupation = 4 if inrange(occ1950, 400, 490) &amp; inrange(year, 1982, 
+> $eyear) // sales
+(385,664 real changes made)
+
+. replace occupation = 5 if inrange(occ1950, 500, 594) &amp; inrange(year, 1982, 
+> $eyear) // craftsmen
+(656,513 real changes made)
+
+. replace occupation = 6 if inrange(occ1950, 600, 690) &amp; inrange(year, 1982, 
+> $eyear) // operatives
+(733,005 real changes made)
+
+. replace occupation = 7 if inrange(occ1950, 700, 720) &amp; inrange(year, 1982, 
+> $eyear) // service (private hh)
+(55,127 real changes made)
+
+. replace occupation = 8 if inrange(occ1950, 730, 790) &amp; inrange(year, 1982, 
+> $eyear) // service (other)
+(886,510 real changes made)
+
+. replace occupation = 9 if inrange(occ1950, 810, 970) &amp; inrange(year, 1982, 
+> $eyear) // laborers
+(314,142 real changes made)
+
+. replace occupation = 10 if occ1950 == 595 &amp; inrange(year, 1982, $eyear) // 
+> armed forces
+(0 real changes made)
+
+. tabulate year occ1950 if occ1950~=. &amp; occupation==. &amp; inrange(year, 1982, $
+> eyear)
+no observations
+</pre>
+<p>Similarly, for <em>industry</em>.</p>
+<pre class='stata'>. generate industry=.
+(6,738,088 missing values generated)
+</pre>
+<p>1982-2024</p>
+<pre class='stata'>. replace industry=1 if inrange(ind1950, 105, 239) &amp; inrange(year, 1982, $eye
+> ar) // agriculture, fisheries, mining
+(164,547 real changes made)
+
+. replace industry=2 if inrange(ind1950, 246, 246) &amp; inrange(year, 1982, $eye
+> ar) // construction 
+(387,651 real changes made)
+
+. replace industry = 3 if inrange(ind1950, 306, 399) &amp; inrange(year, 1982, $e
+> year) // durable manufacturing
+(624,816 real changes made)
+
+. replace industry = 4 if inrange(ind1950, 406, 499) &amp; inrange(year, 1982, $e
+> year) // nondurable manufacturing
+(402,224 real changes made)
+
+. replace industry = 5 if inrange(ind1950, 506, 598) &amp; inrange(year, 1982, $e
+> year) // communications, transportation, utilities
+(390,211 real changes made)
+
+. replace industry = 6 if inrange(ind1950, 606, 627) &amp; inrange(year, 1982, $e
+> year) // wholesale trade
+(213,824 real changes made)
+
+. replace industry = 7 if inrange(ind1950, 636, 699) &amp; inrange(year, 1982, $e
+> year) // retail trade
+(1,095,592 real changes made)
+
+. replace industry = 8 if inrange(ind1950, 716, 746) &amp; inrange(year, 1982, $e
+> year) // professional services, fire
+(442,680 real changes made)
+
+. replace industry = 8 if inrange(ind1950, 868, 879) &amp; inrange(year, 1982, $e
+> year) // professional services, fire
+(764,469 real changes made)
+
+. replace industry = 8 if inrange(ind1950, 897, 899) &amp; inrange(year, 1982, $e
+> year) // professional services, fire
+(213,040 real changes made)
+
+. replace industry = 9 if inlist(ind1950, 888, 896) &amp; inrange(year, 1982, $ey
+> ear) // education, welfare services
+(838,993 real changes made)
+
+. replace industry = 10 if inrange(ind1950, 906, 936) &amp; inrange(year, 1982, $
+> eyear) // public administration
+(431,596 real changes made)
+
+. replace industry = 11 if inrange(ind1950, 806, 859) &amp; inrange(year, 1982, $
+> eyear) // other services
+(768,445 real changes made)
+
+. replace industry = 11 if inlist(ind1950, 997, 998) &amp; inrange(year, 1982, $e
+> year) // other services
+(0 real changes made)
+
+. tabulate year ind1950 if ind1950~=. &amp; industry==. &amp; inrange(year, 1982, $ey
+> ear)
+no observations
+</pre>
+<h4 id="dealing-with-missing-values">Dealing with Missing Values</h4>
+<p>For the period since the BLS stopped reporting earnweek and hourwage,
+which from April 2023, we replace the missing values of
+<em>earnweek</em> with the rounded values from earnweek2 and
+hourwage2.</p>
+<pre class='stata'>. replace earnweek=earnweek2 if missing(earnweek) &amp; month>=4 &amp; year>=2023
+(163,549 real changes made)
+
+. replace hourwage=hourwage2 if missing(hourwage) &amp; month>=4 &amp; year>=2023
+(90,163 real changes made)
+
+. drop earnweek2 hourwage2
+</pre>
+<h4 id="dealing-with-top-codes">Dealing with Top Codes</h4>
+<p>We identify the topcoded values of <em>earnweek</em> by looking at
+the codebook. Use the global macro to scale the suppressed values of
+earnweek up by 50%. This is an attempt to fix the understatement of the
+<em>earnweek</em> values recorded.</p>
+<pre class='stata'>. generate topcode_e=1 if earnweek==9999.99
+(6,738,088 missing values generated)
+
+. replace earnweek=$tcscale*999 if inrange(year, 1982, 1988) &amp; topcode_e==1
+(0 real changes made)
+
+. replace earnweek=$tcscale*1923 if inrange(year, 1989, 1997) &amp; topcode_e==1
+(0 real changes made)
+
+. replace earnweek=$tcscale*2885 if inrange(year, 1998, $eyear) &amp; topcode_e==
+> 1
+(0 real changes made)
+
+. tab year topcode_e, missing
+
+    survey │ topcode_e
+      year │         . │     Total
+───────────┼───────────┼──────────
+      1982 │   166,650 │   166,650 
+      1983 │   165,175 │   165,175 
+      1984 │   168,451 │   168,451 
+      1985 │   171,614 │   171,614 
+      1986 │   170,266 │   170,266 
+      1987 │   171,247 │   171,247 
+      1988 │   164,174 │   164,174 
+      1989 │   167,612 │   167,612 
+      1990 │   176,255 │   176,255 
+      1991 │   171,296 │   171,296 
+      1992 │   168,960 │   168,960 
+      1993 │   166,714 │   166,714 
+      1994 │   162,745 │   162,745 
+      1995 │   162,261 │   162,261 
+      1996 │   144,803 │   144,803 
+      1997 │   147,540 │   147,540 
+      1998 │   149,278 │   149,278 
+      1999 │   151,471 │   151,471 
+      2000 │   153,075 │   153,075 
+      2001 │   167,851 │   167,851 
+      2002 │   175,038 │   175,038 
+      2003 │   171,861 │   171,861 
+      2004 │   168,874 │   168,874 
+      2005 │   169,927 │   169,927 
+      2006 │   169,196 │   169,196 
+      2007 │   167,451 │   167,451 
+      2008 │   165,354 │   165,354 
+      2009 │   160,565 │   160,565 
+      2010 │   158,913 │   158,913 
+      2011 │   157,142 │   157,142 
+      2012 │   156,392 │   156,392 
+      2013 │   155,715 │   155,715 
+      2014 │   156,511 │   156,511 
+      2015 │   154,485 │   154,485 
+      2016 │   154,467 │   154,467 
+      2017 │   152,074 │   152,074 
+      2018 │   148,197 │   148,197 
+      2019 │   142,895 │   142,895 
+      2020 │   123,053 │   123,053 
+      2021 │   123,429 │   123,429 
+      2022 │   118,926 │   118,926 
+      2023 │   114,984 │   114,984 
+      2024 │   105,201 │   105,201 
+───────────┼───────────┼──────────
+     Total │ 6,738,088 │ 6,738,088 
+</pre>
+<h4 id="labeling-the-new-variables">Labeling the New Variables</h4>
+<p>We label all newly generated varaibles and make sure the categories
+are defined properly.</p>
+<pre class='stata'>. label variable female "female indicator"
+
+. label variable paidhour "paidhour indicator"
+
+. label variable grade "highest grade completed"
+</pre>
+<p>For <em>occupation</em></p>
+<pre class='stata'>. label define OCCUPATION 1 "professional, technical" ///
+> 2 "managers, officials, propreitors" 3 "clerical, kindred" ///
+> 4 "sales" 5 "craftsmen" 6 "operatives" 7 "service (private hh)" ///
+> 8 "service (other)" 9 "laborers" 10 "armed forces"
+
+. label value occupation OCCUPATION
+
+. label variable occupation "occupation (1-10)"
+</pre>
+<p>For <em>industry</em></p>
+<pre class='stata'>. label define INDUSTRY 1 "agriculture, fisheries, mining" /// 
+> 2 "construction" 3 "durable manufacturing" /// 
+> 4 "nondurable manufacturing" /// 
+> 5 "communications, transportation, utilities" 6 "wholesale trade" ///
+> 7 "retail trade" 8 "professional services, fire" /// 
+> 9 "education, welfare services" 10 "public administration" /// 
+> 11 "other services"
+
+. label value industry INDUSTRY
+
+. label variable industry "industry (1-11)"
+</pre>
+<p>Now we drop the variables that <em>grade</em> <em>occupation</em> and
+<em>industry</em> replaced</p>
+<pre class='stata'>. drop educ occ1950 ind1950 
+</pre>
+<h3 id="part-c-save-the-data">Part C: Save the Data</h3>
+<pre class='stata'>. compress
+  variable female was float now byte
+  variable uhrsworkorg was int now byte
+  variable occupation was float now byte
+  variable industry was float now byte
+  variable topcode_e was float now byte
+  (87,595,144 bytes saved)
+</pre>
+<ul>
+<li>save “../Data/CPS ORGs, 1982-2024, Cleaned”, replace</li>
+</ul>
+<pre class='stata'>. describe
+
+Contains data from ../Data/CPS ORGs, 1982-2024.dta
+ Observations:     6,738,088                  
+    Variables:            22                  4 Jan 2025 20:30
+─────────────────────────────────────────────────────────────────────────────
+Variable      Storage   Display    Value
+    name         type    format    label      Variable label
+─────────────────────────────────────────────────────────────────────────────
+year            int     %8.0g                 survey year
+month           byte    %8.0g      MONTH      month
+mish            byte    %8.0g      MISH       month in sample, household
+                                                level
+region          byte    %31.0g     REGION     region and division
+cpsidv          double  %12.0g                validated longitudinal
+                                                identifier
+age             byte    %8.0g      AGE        age
+female          byte    %9.0g                 female indicator
+race            int     %58.0g     RACE       race
+empstat         byte    %34.0g     EMPSTAT    employment status
+classwkr        byte    %35.0g     CLASSWKR   class of worker
+uhrswork1       int     %8.0g      UHRSWORK1
+                                              hours usually worked per week
+                                                at main job
+grade           float   %9.0g                 highest grade completed
+earnwt          double  %12.0g                earnings weight
+qearnwee        byte    %8.0g      QEARNWEE   data quality flag for earnweek
+hourwage        double  %12.0g     HOURWAGE   hourly wage
+paidhour        byte    %13.0g     PAIDHOUR   paidhour indicator
+union           byte    %36.0g     UNION      union membership
+earnweek        double  %12.0g     EARNWEEK   weekly earnings
+uhrsworkorg     byte    %8.0g                 usual hours worked per week,
+                                                outgoing rotation groups
+occupation      byte    %32.0g     OCCUPATION
+                                              occupation (1-10)
+industry        byte    %41.0g     INDUSTRY   industry (1-11)
+topcode_e       byte    %9.0g                 
+─────────────────────────────────────────────────────────────────────────────
+Sorted by: 
+     Note: Dataset has changed since last saved.
+
+. summarize
+
+    Variable │        Obs        Mean    Std. dev.       Min        Max
+─────────────┼─────────────────────────────────────────────────────────
+        year │  6,738,088    2002.068    12.10799       1982       2024
+       month │  6,738,088    6.505521    3.450084          1         12
+        mish │  6,738,088    6.003526    1.999997          4          8
+      region │  6,738,088    27.35454    10.74259         11         42
+      cpsidv │  6,738,088    2.00e+14    1.21e+12   1.98e+14   2.02e+14
+─────────────┼─────────────────────────────────────────────────────────
+         age │  6,738,088    39.04488    12.23483         18         64
+      female │  6,738,088    .4877906    .4998509          0          1
+        race │  6,738,088    142.6709    133.5458        100        820
+     empstat │  6,738,088     10.0833    .3995664         10         12
+    classwkr │  6,738,088    22.68014    2.121586         13         28
+─────────────┼─────────────────────────────────────────────────────────
+   uhrswork1 │  6,738,088    78.16546     189.717          0        997
+       grade │  6,738,088    13.49376    2.614426          0         18
+      earnwt │  6,738,088    8652.169    5093.023      90.01   209103.1
+    qearnwee │  4,437,930    1.275338    1.864099          0          4
+    hourwage │  3,942,601    12.85596     8.72543        .01      99.99
+─────────────┼─────────────────────────────────────────────────────────
+    paidhour │  6,738,088    .5876722    .4922536          0          1
+       union │  6,517,337    1.172239    .4198614          1          3
+    earnweek │  6,700,953    682.3192    600.2967        .01      11960
+ uhrsworkorg │  2,914,349    36.77634    9.983109          1         99
+  occupation │  6,738,088    3.936502     2.59726          1          9
+─────────────┼─────────────────────────────────────────────────────────
+    industry │  6,738,088    6.976406    2.776901          1         11
+   topcode_e │          0
+</pre>
+</body>
+</html>

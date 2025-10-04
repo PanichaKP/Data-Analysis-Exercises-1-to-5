@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Exercise_5_Philippou_</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+<style>
+/* CSS for Markstat 2.0 using Pandoc 2.0 */
+body{padding:14px 28px; max-width:45em;}
+body, table {font-family: Helvetica, Arial, Sans-serif; font-size: 14px;}
+h1, h2, h3, h4 {font-weight: normal; color: #3366cc}
+h1 {font-size: 200%;}
+h2 {font-size: 150%;}
+h3 {font-size: 120%;}
+h4 {font-size: 100%; font-weight:bold}
+img.center {display:block; margin-left:auto; margin-right:auto}
+.small{font-size:8pt;}
+a {color: black;}
+a:visited {color: #808080;}
+a.plain {text-decoration:none;}
+a.plain:hover {text-decoration:underline;}
+.em {font-weight:bold;}
+pre, code {font-family: "lucida console", monospace;}
+pre.stata {font-size:13px; line-height:13px;}
+pre {padding:8px; border:1px solid #c0c0c0; border-radius:8px; background-color:#fdfdfd;}
+code {color:#3366cc; background-color:#fafafa;}
+pre code { color:black; background-color:white}
+/* Added for Pandoc */
+figure > img, div.figure > img {display:block; margin:auto}
+figcaption, p.caption {text-align:center; font-weight:bold; color:#3366cc;}
+h1.title {text-align:center; margin-bottom:0}
+p.author, h2.author {font-style:italic; text-align:center;margin-top:4px;margin-bottom:0}
+p.date, h3.date {text-align:center;margin-top:4px; margin-bottom:0}
+/* Tables*/
+table { margin:auto; border-collapse:collapse; }
+table caption { margin-bottom:1ex;}
+td {padding:0 0 0 0} /* override */
+table:not([class]) th { padding:4px 6px } 
+table:not([class]) td { padding:4px 6px } 
+table:not([class]) thead tr:first-child th {border-top:1px solid black; padding-top:6px}
+table:not([class]) thead tr:last-child  th {padding-bottom:6px}
+table:not([class]) tbody tr:first-child td {border-top:1px solid black; padding-top:6px}
+table:not([class]) tbody tr:last-child  td {padding-bottom:6px;}
+table:not([class]) tbody:last-child tr:last-child td {border-bottom:1px solid black;}
+</style>
+</head>
+<body>
+<h2 id="exercise-5-reproducing-angrist-and-kruegers-table-6">Exercise 5:
+Reproducing Angrist and Krueger’s Table 6</h2>
+<hr />
+<h3 id="plan">Plan</h3>
+<ul>
+<li>to produce OLS and 2SLS estimates of the effect of schooling in a
+log-wage regression using Angrist and Krueger’s data on the 1940s birth
+cohorts in the 1980 Census</li>
+<li>to reproduce parts of Angrist and Krueger’s table 6</li>
+</ul>
+<h3 id="preliminaries">Preliminaries</h3>
+<pre class='stata'>. cd "~/OneDrive/Documents/ECO_727/Analysis"
+C:\Users\phony\OneDrive\Documents\ECO_727\Analysis
+
+. global ex=5
+
+. global lname= "Philippou"
+
+. tempfile temp1
+</pre>
+<h3 id="part-a-using-the-birth-quarter.dta-data">Part a: Using the
+“Birth Quarter.dta” Data</h3>
+<p>For this exercise, we simply read in Angrist and Krueger’s Birth
+Quarter data from the 1980 Census. The estimates are for years 1940 to
+1948 so we only keep the cohort corresponding to this time period.</p>
+<pre class='stata'>. use if cohort==4 using "../Data/Birth Quarter", clear
+
+. summarize 
+
+    Variable │        Obs        Mean    Std. dev.       Min        Max
+─────────────┼─────────────────────────────────────────────────────────
+         age │    486,926    34.32047    2.874323         30         40
+        ageq │    486,926    34.69447    2.857102      30.25         40
+        educ │    486,926    13.57176    2.980226          0         20
+    lwklywge │    486,926    5.797461    .6453673  -2.341806   11.22524
+     married │    486,926    .8041468    .3968564          0          1
+─────────────┼─────────────────────────────────────────────────────────
+      census │    486,926          80           0         80         80
+         qob │    486,926    2.536987    1.115494          1          4
+        race │    486,926    .0816448    .2738232          0          1
+        smsa │    486,926    .1854923    .3886968          0          1
+         yob │    486,926    44.92129    2.843409         40         49
+─────────────┼─────────────────────────────────────────────────────────
+      cohort │    486,926           4           0          4          4
+      region │    486,926    4.794946    2.470187          1          9
+
+. tabulate cohort
+
+     cohort │      Freq.     Percent        Cum.
+────────────┼───────────────────────────────────
+      1940s │    486,926      100.00      100.00
+────────────┼───────────────────────────────────
+      Total │    486,926      100.00
+</pre>
+<p>To confirm the data is from 1980 census and the sample size is
+consistent with Angrist and Krueger’s estimations, we use the command
+“assert.” This will prevent Stata from running if the sample size is
+more than the specified amount or the wrong census period is used.</p>
+<pre class='stata'>. tabulate census
+
+     census │      Freq.     Percent        Cum.
+────────────┼───────────────────────────────────
+         80 │    486,926      100.00      100.00
+────────────┼───────────────────────────────────
+      Total │    486,926      100.00
+
+. assert census==80
+
+. assert _N==486926 
+</pre>
+<p>The quarter of the year a person was born in affects when they first
+enroll in school. Thus, there is a correlation between age with quarter
+of the year and the years of education a person gets (<em>ageq</em> and
+<em>educ</em>). Additionally, the quarter of the year you were born
+isn’t correlated with the residuals in the original <em>lwklywge</em>
+<em>educ</em> regression which suggests it would make a decent
+instrumental variable. To do that, we must include the dummy variable of
+age with quarter one (Jan-March babies) as this IV.</p>
+<p>As people get older, wages don’t increase forever; there is a turning
+point in the effects of age on wages. So we also generate <em>ageq</em>
+squared to account for this non-linear relationship between age and
+wage.</p>
+<pre class='stata'>. generate q1=1 if qob==1
+(369,206 missing values generated)
+
+. replace q1=0 if q1==. // qob 2,3,4 takes value of zero, not q1
+(369,206 real changes made)
+
+. label variable q1 "Birth quarter 1"
+
+. generate ageqsq=ageq*ageq
+
+. label variable ageqsq "age with quarters squared"
+
+. save temp1, replace
+file temp1.dta saved
+</pre>
+<h3 id="part-b-estimating-the-log-wage-regression-by-ols-and-2sls">Part
+b: Estimating the log-Wage Regression by OLS and 2SLS</h3>
+<p>The following command estimates the effect of years of education on
+the log of weekly wage by Ordinary Least Squares. The command “eststo”
+stores the regression estimates with the given names of “ols.”</p>
+<pre class='stata'>. eststo ols: regress lwklywge educ 
+
+      Source │       SS           df       MS      Number of obs   =   486,926
+─────────────┼──────────────────────────────────   F(1, 486924)    =  34137.04
+       Model │  13286.5814         1  13286.5814   Prob > F        =    0.0000
+    Residual │  189517.161   486,924  .389213022   R-squared       =    0.0655
+─────────────┼──────────────────────────────────   Adj R-squared   =    0.0655
+       Total │  202803.743   486,925  .416498932   Root MSE        =    .62387
+
+─────────────┬────────────────────────────────────────────────────────────────
+    lwklywge │ Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+─────────────┼────────────────────────────────────────────────────────────────
+        educ │   .0554276      .0003   184.76   0.000     .0548397    .0560156
+       _cons │    5.04521   .0041685  1210.33   0.000      5.03704    5.053381
+─────────────┴────────────────────────────────────────────────────────────────
+</pre>
+<p>Similarly, we produce Wald’s estimates by using
+Two-Stage-Least-Squares and a single excluded variable <em>q1</em>. We
+test for weak instruments after the regression command.</p>
+<pre class='stata'>. eststo wald: ivregress 2sls lwklywge (educ = q1), first
+
+First-stage regressions
+───────────────────────
+
+                                                       Number of obs = 486,926
+                                                       F(1, 486924)  =   68.38
+                                                       Prob > F      =  0.0000
+                                                       R-squared     =  0.0001
+                                                       Adj R-squared =  0.0001
+                                                       Root MSE      =  2.9800
+
+─────────────┬────────────────────────────────────────────────────────────────
+        educ │ Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+─────────────┼────────────────────────────────────────────────────────────────
+          q1 │  -.0824827   .0099745    -8.27   0.000    -.1020324    -.062933
+       _cons │    13.5917   .0049044  2771.33   0.000     13.58209    13.60131
+─────────────┴────────────────────────────────────────────────────────────────
+
+
+Instrumental-variables 2SLS regression            Number of obs   =    486,926
+                                                  Wald chi2(1)    =       0.14
+                                                  Prob > chi2     =     0.7111
+                                                  R-squared       =          .
+                                                  Root MSE        =     .65347
+
+─────────────┬────────────────────────────────────────────────────────────────
+    lwklywge │ Coefficient  Std. err.      z    P>|z|     [95% conf. interval]
+─────────────┼────────────────────────────────────────────────────────────────
+        educ │  -.0098222   .0265177    -0.37   0.711    -.0617959    .0421516
+       _cons │   5.930765   .3598933    16.48   0.000     5.225387    6.636143
+─────────────┴────────────────────────────────────────────────────────────────
+Endogenous: educ
+Exogenous:  q1
+
+.   estat firststage
+
+  First-stage regression summary statistics
+  ─────────────┬────────────────────────────────────────────────────────────
+               │            Adjusted      Partial
+      Variable │   R-sq.       R-sq.        R-sq.   F(1,486924)   Prob > F
+  ─────────────┼────────────────────────────────────────────────────────────
+          educ │  0.0001      0.0001       0.0001       68.3823    0.0000
+  ─────────────┴────────────────────────────────────────────────────────────
+
+
+  Minimum eigenvalue statistic = 68.3823     
+
+  Critical Values                      # of endogenous regressors:    1
+  H0: Instruments are weak             # of excluded instruments:     1
+  ───────────────────────────────────┬─────────────────────────────────
+                                     │    5%     10%     20%     30%
+  2SLS relative bias                 │         (not available)
+  ───────────────────────────────────┼─────────────────────────────────
+                                     │   10%     15%     20%     25%
+  2SLS size of nominal 5% Wald test  │  16.38    8.96    6.66    5.53
+  LIML size of nominal 5% Wald test  │  16.38    8.96    6.66    5.53
+  ───────────────────────────────────┴─────────────────────────────────
+</pre>
+<p>The F-statistic is 68.38 which is well above the critical value of
+10, reject the null hypothesis of weak instruments. Then we estimate
+another 2SLS but use the three birth-quarters instruments instead (omit
+one to avoid multicollinearity).</p>
+<pre class='stata'>. eststo qob_iv: ivregress 2sls lwklywge (educ = ib4.qob) ib49.yob, first 
+
+First-stage regressions
+───────────────────────
+
+                                                       Number of obs = 486,926
+                                                       F(12, 486913) =  239.55
+                                                       Prob > F      =  0.0000
+                                                       R-squared     =  0.0059
+                                                       Adj R-squared =  0.0058
+                                                       Root MSE      =  2.9715
+
+─────────────┬────────────────────────────────────────────────────────────────
+        educ │ Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+─────────────┼────────────────────────────────────────────────────────────────
+         yob │
+         40  │  -.6318383    .019617   -32.21   0.000    -.6702871   -.5933895
+         41  │  -.5358309   .0195909   -27.35   0.000    -.5742284   -.4974334
+         42  │  -.3647637   .0187076   -19.50   0.000      -.40143   -.3280975
+         43  │  -.3151882   .0185555   -16.99   0.000    -.3515564     -.27882
+         44  │  -.2811235   .0187805   -14.97   0.000    -.3179327   -.2443143
+         45  │   -.143057   .0187616    -7.62   0.000    -.1798292   -.1062848
+         46  │   -.008606   .0178147    -0.48   0.629    -.0435223    .0263103
+         47  │   .0568766   .0172942     3.29   0.001     .0229806    .0907727
+         48  │    .013979   .0175167     0.80   0.425    -.0203531    .0483111
+             │
+         qob │
+          1  │  -.1109685   .0120924    -9.18   0.000    -.1346692   -.0872679
+          2  │  -.0509641    .012168    -4.19   0.000     -.074813   -.0271151
+          3  │  -.0375063   .0117855    -3.18   0.001    -.0606056    -.014407
+             │
+       _cons │   13.80706   .0143886   959.58   0.000     13.77886    13.83527
+─────────────┴────────────────────────────────────────────────────────────────
+
+
+Instrumental-variables 2SLS regression            Number of obs   =    486,926
+                                                  Wald chi2(10)   =    5258.52
+                                                  Prob > chi2     =     0.0000
+                                                  R-squared       =          .
+                                                  Root MSE        =     .71139
+
+─────────────┬────────────────────────────────────────────────────────────────
+    lwklywge │ Coefficient  Std. err.      z    P>|z|     [95% conf. interval]
+─────────────┼────────────────────────────────────────────────────────────────
+        educ │  -.0611904     .02569    -2.38   0.017    -.1115418   -.0108389
+             │
+         yob │
+         40  │    .176109   .0169082    10.42   0.000     .1429696    .2092484
+         41  │    .179135   .0145432    12.32   0.000     .1506308    .2076391
+         42  │    .187946   .0103399    18.18   0.000     .1676803    .2082118
+         43  │   .1811684   .0092631    19.56   0.000      .163013    .1993238
+         44  │   .1489016   .0085087    17.50   0.000     .1322248    .1655784
+         45  │   .1368622   .0058076    23.57   0.000     .1254795    .1482449
+         46  │   .1203417   .0042626    28.23   0.000     .1119872    .1286963
+         47  │   .0915992   .0043729    20.95   0.000     .0830284    .1001701
+         48  │   .0419143   .0042083     9.96   0.000     .0336663    .0501624
+             │
+       _cons │   6.509484   .3534527    18.42   0.000      5.81673    7.202239
+─────────────┴────────────────────────────────────────────────────────────────
+Endogenous: educ
+Exogenous:  40.yob 41.yob 42.yob 43.yob 44.yob 45.yob 46.yob 47.yob 48.yob
+            1.qob 2.qob 3.qob
+
+.   estat overid
+
+  Tests of overidentifying restrictions:
+
+  Sargan (score) chi2(2) =   10.889  (p = 0.0043)
+  Basmann chi2(2)        =   10.889  (p = 0.0043)
+
+.   estat firststage
+
+  First-stage regression summary statistics
+  ─────────────┬────────────────────────────────────────────────────────────
+               │            Adjusted      Partial
+      Variable │   R-sq.       R-sq.        R-sq.   F(3,486913)   Prob > F
+  ─────────────┼────────────────────────────────────────────────────────────
+          educ │  0.0059      0.0058       0.0002       28.9475    0.0000
+  ─────────────┴────────────────────────────────────────────────────────────
+
+
+  Minimum eigenvalue statistic = 28.9475     
+
+  Critical Values                      # of endogenous regressors:    1
+  H0: Instruments are weak             # of excluded instruments:     3
+  ───────────────────────────────────┬─────────────────────────────────
+                                     │    5%     10%     20%     30%
+  2SLS relative bias                 │  13.91    9.08    6.46    5.39
+  ───────────────────────────────────┼─────────────────────────────────
+                                     │   10%     15%     20%     25%
+  2SLS size of nominal 5% Wald test  │  22.30   12.83    9.54    7.80
+  LIML size of nominal 5% Wald test  │   6.46    4.36    3.69    3.32
+  ───────────────────────────────────┴─────────────────────────────────
+</pre>
+<p>We also reject the null and conclude that the instrumental variable
+is not weak.</p>
+<h3 id="part-c-reproducing-angrist-and-kruegers-table-6.">Part c:
+Reproducing Angrist and Krueger’s Table 6.</h3>
+<p>Table 6’s estimates of the log-wage regressions are from the 1980
+Census with the 1940s cohort.</p>
+<pre class='stata'>. regress lwklywge educ ib49.yob //1
+
+      Source │       SS           df       MS      Number of obs   =   486,926
+─────────────┼──────────────────────────────────   F(10, 486915)   =   4396.64
+       Model │  16795.7577        10  1679.57577   Prob > F        =    0.0000
+    Residual │  186007.985   486,915  .382013257   R-squared       =    0.0828
+─────────────┼──────────────────────────────────   Adj R-squared   =    0.0828
+       Total │  202803.743   486,925  .416498932   Root MSE        =    .61807
+
+─────────────┬────────────────────────────────────────────────────────────────
+    lwklywge │ Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+─────────────┼────────────────────────────────────────────────────────────────
+        educ │   .0573383   .0002981   192.37   0.000     .0567541    .0579224
+             │
+         yob │
+         40  │   .2510504   .0040846    61.46   0.000     .2430446    .2590561
+         41  │   .2426493    .004078    59.50   0.000     .2346565    .2506421
+         42  │   .2309454   .0038924    59.33   0.000     .2233165    .2385743
+         43  │   .2186718   .0038606    56.64   0.000     .2111052    .2262385
+         44  │   .1822308   .0039072    46.64   0.000     .1745728    .1898889
+         45  │   .1538481   .0039026    39.42   0.000     .1461991    .1614972
+         46  │   .1206861   .0037029    32.59   0.000     .1134286    .1279437
+         47  │   .0851009   .0035969    23.66   0.000     .0780511    .0921508
+         48  │   .0402911   .0036434    11.06   0.000       .03315    .0474321
+             │
+       _cons │   4.878781   .0048444  1007.10   0.000     4.869286    4.888276
+─────────────┴────────────────────────────────────────────────────────────────
+
+.   eststo column_1
+
+. ivregress 2sls lwklywge (educ = ib4.qob#ib49.yob) ib49.yob //2
+
+Instrumental-variables 2SLS regression            Number of obs   =    486,926
+                                                  Wald chi2(10)   =    6974.38
+                                                  Prob > chi2     =     0.0000
+                                                  R-squared       =     0.0827
+                                                  Root MSE        =     .61809
+
+─────────────┬────────────────────────────────────────────────────────────────
+    lwklywge │ Coefficient  Std. err.      z    P>|z|     [95% conf. interval]
+─────────────┼────────────────────────────────────────────────────────────────
+        educ │   .0552978   .0137563     4.02   0.000     .0283359    .0822597
+             │
+         yob │
+         40  │   .2497603   .0096072    26.00   0.000     .2309305    .2685901
+         41  │   .2415559   .0084228    28.68   0.000     .2250475    .2580643
+         42  │   .2302052   .0063281    36.38   0.000     .2178023     .242608
+         43  │   .2180262   .0058173    37.48   0.000     .2066244     .229428
+         44  │   .1816571   .0054976    33.04   0.000      .170882    .1924321
+         45  │   .1535557   .0043722    35.12   0.000     .1449863    .1621251
+         46  │   .1206802   .0037033    32.59   0.000      .113422    .1279384
+         47  │   .0852128   .0036752    23.19   0.000     .0780095    .0924161
+         48  │    .040319   .0036484    11.05   0.000     .0331682    .0474698
+             │
+       _cons │   4.906853   .1892754    25.92   0.000      4.53588    5.277826
+─────────────┴────────────────────────────────────────────────────────────────
+Endogenous: educ
+Exogenous:  40.yob 41.yob 42.yob 43.yob 44.yob 45.yob 46.yob 47.yob 48.yob
+            1.qob#40.yob 1.qob#41.yob 1.qob#42.yob 1.qob#43.yob 1.qob#44.yob
+            1.qob#45.yob 1.qob#46.yob 1.qob#47.yob 1.qob#48.yob
+            1.qob#49b.yob 2.qob#40.yob 2.qob#41.yob 2.qob#42.yob
+            2.qob#43.yob 2.qob#44.yob 2.qob#45.yob 2.qob#46.yob 2.qob#47.yob
+            2.qob#48.yob 2.qob#49b.yob 3.qob#40.yob 3.qob#41.yob
+            3.qob#42.yob 3.qob#43.yob 3.qob#44.yob 3.qob#45.yob 3.qob#46.yob
+            3.qob#47.yob 3.qob#48.yob 3.qob#49b.yob
+
+.   eststo column_2
+
+.   estat firststage
+
+  First-stage regression summary statistics
+  ─────────────┬────────────────────────────────────────────────────────────
+               │            Adjusted      Partial
+      Variable │   R-sq.       R-sq.        R-sq.   F(30,486886)  Prob > F
+  ─────────────┼────────────────────────────────────────────────────────────
+          educ │  0.0062      0.0061       0.0005       7.62315    0.0000
+  ─────────────┴────────────────────────────────────────────────────────────
+
+
+  Minimum eigenvalue statistic = 7.62315     
+
+  Critical Values                      # of endogenous regressors:    1
+  H0: Instruments are weak             # of excluded instruments:    30
+  ───────────────────────────────────┬─────────────────────────────────
+                                     │    5%     10%     20%     30%
+  2SLS relative bias                 │  21.42   11.32    6.09    4.29
+  ───────────────────────────────────┼─────────────────────────────────
+                                     │   10%     15%     20%     25%
+  2SLS size of nominal 5% Wald test  │  86.17   44.78   30.72   23.65
+  LIML size of nominal 5% Wald test  │   3.88    2.18    1.89    1.75
+  ───────────────────────────────────┴─────────────────────────────────
+
+
+.   estat overid
+
+  Tests of overidentifying restrictions:
+
+  Sargan (score) chi2(29)=  101.621  (p = 0.0000)
+  Basmann chi2(29)       =  101.634  (p = 0.0000)
+
+. regress lwklywge educ ib49.yob ageq ageqsq //3
+
+      Source │       SS           df       MS      Number of obs   =   486,926
+─────────────┼──────────────────────────────────   F(12, 486913)   =   3668.22
+       Model │  16814.1046        12  1401.17538   Prob > F        =    0.0000
+    Residual │  185989.638   486,913  .381977146   R-squared       =    0.0829
+─────────────┼──────────────────────────────────   Adj R-squared   =    0.0829
+       Total │  202803.743   486,925  .416498932   Root MSE        =    .61804
+
+─────────────┬────────────────────────────────────────────────────────────────
+    lwklywge │ Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+─────────────┼────────────────────────────────────────────────────────────────
+        educ │   .0573461   .0002981   192.38   0.000     .0567619    .0579304
+             │
+         yob │
+         40  │    .110682   .0292461     3.78   0.000     .0533606    .1680035
+         41  │   .0991362   .0257848     3.84   0.000     .0485988    .1496737
+         42  │   .0890475   .0230196     3.87   0.000     .0439299    .1341651
+         43  │   .0828728   .0207946     3.99   0.000      .042116    .1236296
+         44  │   .0574244   .0186061     3.09   0.002      .020957    .0938917
+         45  │   .0446047   .0162411     2.75   0.006     .0127727    .0764367
+         46  │   .0327306    .013272     2.47   0.014     .0067179    .0587434
+         47  │   .0207241   .0100957     2.05   0.040     .0009369    .0405114
+         48  │   .0059328   .0062818     0.94   0.345    -.0063793     .018245
+             │
+        ageq │   .1799818   .0389345     4.62   0.000     .1036715    .2562922
+      ageqsq │  -.0023404   .0005592    -4.19   0.000    -.0034364   -.0012444
+       _cons │     1.5622   .6709312     2.33   0.020     .2471952    2.877204
+─────────────┴────────────────────────────────────────────────────────────────
+
+.   eststo column_3
+
+. ivregress 2sls lwklywge (educ = ib4.qob#ib49.yob) ib49.yob ageq ageqsq //4
+note: 3.qob#48.yob omitted because of collinearity.
+note: 3.qob#49b.yob omitted because of collinearity.
+
+Instrumental-variables 2SLS regression            Number of obs   =    486,926
+                                                  Wald chi2(12)   =    6806.01
+                                                  Prob > chi2     =     0.0000
+                                                  R-squared       =     0.0532
+                                                  Root MSE        =     .62797
+
+─────────────┬────────────────────────────────────────────────────────────────
+    lwklywge │ Coefficient  Std. err.      z    P>|z|     [95% conf. interval]
+─────────────┼────────────────────────────────────────────────────────────────
+        educ │   .0947986   .0222744     4.26   0.000     .0511415    .1384557
+             │
+         yob │
+         40  │   .0819032    .034292     2.39   0.017     .0146921    .1491143
+         41  │   .0786832   .0288849     2.72   0.006       .02207    .1352965
+         42  │   .0726292   .0253455     2.87   0.004     .0229529    .1223055
+         43  │   .0733603   .0218729     3.35   0.001     .0304902    .1162304
+         44  │   .0540045   .0190141     2.84   0.005     .0167375    .0912716
+         45  │   .0418359    .016584     2.52   0.012     .0093319    .0743399
+         46  │   .0291722   .0136503     2.14   0.033     .0024181    .0559264
+         47  │    .017611   .0104236     1.69   0.091    -.0028189    .0380409
+         48  │   .0056629   .0063848     0.89   0.375     -.006851    .0181768
+             │
+        ageq │   .1325373    .048591     2.73   0.006     .0373007    .2277738
+      ageqsq │   -.001582   .0007254    -2.18   0.029    -.0030038   -.0001602
+       _cons │   1.788557   .6948771     2.57   0.010     .4266227    3.150491
+─────────────┴────────────────────────────────────────────────────────────────
+Endogenous: educ
+Exogenous:  40.yob 41.yob 42.yob 43.yob 44.yob 45.yob 46.yob 47.yob 48.yob
+            ageq ageqsq 1.qob#40.yob 1.qob#41.yob 1.qob#42.yob 1.qob#43.yob
+            1.qob#44.yob 1.qob#45.yob 1.qob#46.yob 1.qob#47.yob 1.qob#48.yob
+            1.qob#49b.yob 2.qob#40.yob 2.qob#41.yob 2.qob#42.yob
+            2.qob#43.yob 2.qob#44.yob 2.qob#45.yob 2.qob#46.yob 2.qob#47.yob
+            2.qob#48.yob 2.qob#49b.yob 3.qob#40.yob 3.qob#41.yob
+            3.qob#42.yob 3.qob#43.yob 3.qob#44.yob 3.qob#45.yob 3.qob#46.yob
+            3.qob#47.yob
+
+.   eststo column_4
+
+.   estat firststage
+
+  First-stage regression summary statistics
+  ─────────────┬────────────────────────────────────────────────────────────
+               │            Adjusted      Partial
+      Variable │   R-sq.       R-sq.        R-sq.   F(28,486886)  Prob > F
+  ─────────────┼────────────────────────────────────────────────────────────
+          educ │  0.0062      0.0061       0.0002       3.21563    0.0000
+  ─────────────┴────────────────────────────────────────────────────────────
+
+
+  Minimum eigenvalue statistic = 3.21559     
+
+  Critical Values                      # of endogenous regressors:    1
+  H0: Instruments are weak             # of excluded instruments:    28
+  ───────────────────────────────────┬─────────────────────────────────
+                                     │    5%     10%     20%     30%
+  2SLS relative bias                 │  21.42   11.34    6.13    4.32
+  ───────────────────────────────────┼─────────────────────────────────
+                                     │   10%     15%     20%     25%
+  2SLS size of nominal 5% Wald test  │  81.40   42.37   29.12   22.43
+  LIML size of nominal 5% Wald test  │   3.86    2.20    1.92    1.77
+  ───────────────────────────────────┴─────────────────────────────────
+
+
+.   estat overid
+
+  Tests of overidentifying restrictions:
+
+  Sargan (score) chi2(27)=  49.1187  (p = 0.0057)
+  Basmann chi2(27)       =  49.1196  (p = 0.0057)
+
+. regress lwklywge educ race smsa married ib49.yob ib9.region //5
+
+      Source │       SS           df       MS      Number of obs   =   486,926
+─────────────┼──────────────────────────────────   F(21, 486904)   =   3447.63
+       Model │  26252.3155        21  1250.11026   Prob > F        =    0.0000
+    Residual │  176551.427   486,904  .362600075   R-squared       =    0.1294
+─────────────┼──────────────────────────────────   Adj R-squared   =    0.1294
+       Total │  202803.743   486,925  .416498932   Root MSE        =    .60216
+
+────────────────────┬────────────────────────────────────────────────────────────────
+           lwklywge │ Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+────────────────────┼────────────────────────────────────────────────────────────────
+               educ │   .0520464   .0002971   175.19   0.000     .0514641    .0526287
+               race │  -.2107128   .0032215   -65.41   0.000    -.2170268   -.2043988
+               smsa │  -.1418395   .0022877   -62.00   0.000    -.1463234   -.1373556
+            married │   .2445162   .0022017   111.06   0.000     .2402009    .2488314
+                    │
+                yob │
+                40  │   .2239961   .0039853    56.21   0.000     .2161849    .2318072
+                41  │   .2158427   .0039785    54.25   0.000     .2080449    .2236405
+                42  │   .2031091   .0037979    53.48   0.000     .1956653    .2105529
+                43  │   .1929448   .0037664    51.23   0.000     .1855627    .2003269
+                44  │   .1619856   .0038101    42.51   0.000     .1545179    .1694532
+                45  │   .1365743   .0038049    35.89   0.000     .1291169    .1440317
+                46  │   .1049269   .0036098    29.07   0.000     .0978518     .112002
+                47  │   .0731486   .0035057    20.87   0.000     .0662775    .0800196
+                48  │   .0350116     .00355     9.86   0.000     .0280537    .0419695
+                    │
+             region │
+       New England  │  -.0925392   .0043444   -21.30   0.000    -.1010541   -.0840243
+      Mid Atlantic  │  -.0143339   .0032692    -4.38   0.000    -.0207415   -.0079263
+East-North-Central  │   .0428862   .0031058    13.81   0.000      .036799    .0489734
+West-North-Central  │  -.0701283   .0039399   -17.80   0.000    -.0778503   -.0624063
+    South Atlantic  │  -.1050696   .0032102   -32.73   0.000    -.1113615   -.0987776
+East-South-Central  │  -.1202768   .0041859   -28.73   0.000     -.128481   -.1120727
+West-South-Central  │  -.0583213   .0036588   -15.94   0.000    -.0654924   -.0511502
+          Mountain  │  -.0674863   .0044884   -15.04   0.000    -.0762833   -.0586892
+                    │
+              _cons │   4.853827   .0057009   851.41   0.000     4.842654    4.865001
+────────────────────┴────────────────────────────────────────────────────────────────
+
+.   eststo column_5
+
+. ivregress 2sls lwklywge (educ = ib4.qob#ib49.yob) race smsa married ib49.yob ib9.region //
+> 6
+
+Instrumental-variables 2SLS regression            Number of obs   =    486,926
+                                                  Wald chi2(21)   =   41560.34
+                                                  Prob > chi2     =     0.0000
+                                                  R-squared       =     0.1261
+                                                  Root MSE        =     .60329
+
+────────────────────┬────────────────────────────────────────────────────────────────
+           lwklywge │ Coefficient  Std. err.      z    P>|z|     [95% conf. interval]
+────────────────────┼────────────────────────────────────────────────────────────────
+               educ │   .0392721   .0144917     2.71   0.007     .0108689    .0676752
+               race │  -.2266122   .0183196   -12.37   0.000    -.2625179   -.1907065
+               smsa │  -.1535466   .0134745   -11.40   0.000    -.1799562    -.127137
+            married │   .2442122   .0022326   109.39   0.000     .2398364     .248588
+                    │
+                yob │
+                40  │   .2159624   .0099482    21.71   0.000     .1964644    .2354605
+                41  │   .2090259   .0086986    24.03   0.000      .191977    .2260749
+                42  │   .1982641   .0066839    29.66   0.000     .1851639    .2113644
+                43  │   .1887218   .0060976    30.95   0.000     .1767708    .2006728
+                44  │   .1582408   .0057106    27.71   0.000     .1470482    .1694334
+                45  │    .134654   .0043903    30.67   0.000     .1260491    .1432589
+                46  │   .1046187   .0036334    28.79   0.000     .0974973    .1117401
+                47  │    .073587   .0035473    20.74   0.000     .0666344    .0805395
+                48  │   .0351145   .0035586     9.87   0.000     .0281399    .0420892
+                    │
+             region │
+       New England  │  -.0967104   .0064286   -15.04   0.000    -.1093101   -.0841107
+      Mid Atlantic  │  -.0204337   .0076545    -2.67   0.008    -.0354363   -.0054311
+East-North-Central  │   .0326842   .0119822     2.73   0.006     .0091996    .0561688
+West-North-Central  │  -.0755498    .007307   -10.34   0.000    -.0898712   -.0612284
+    South Atlantic  │  -.1157321   .0125137    -9.25   0.000    -.1402586   -.0912056
+East-South-Central  │  -.1361323   .0184657    -7.37   0.000    -.1723245   -.0999401
+West-South-Central  │   -.066576   .0100545    -6.62   0.000    -.0862823   -.0468696
+          Mountain  │  -.0678943   .0045205   -15.02   0.000    -.0767544   -.0590343
+                    │
+              _cons │   5.040699   .2120262    23.77   0.000     4.625135    5.456262
+────────────────────┴────────────────────────────────────────────────────────────────
+Endogenous: educ
+Exogenous:  race smsa married 40.yob 41.yob 42.yob 43.yob 44.yob 45.yob 46.yob
+            47.yob 48.yob 1.region 2.region 3.region 4.region 5.region 6.region
+            7.region 8.region 1.qob#40.yob 1.qob#41.yob 1.qob#42.yob 1.qob#43.yob
+            1.qob#44.yob 1.qob#45.yob 1.qob#46.yob 1.qob#47.yob 1.qob#48.yob
+            1.qob#49b.yob 2.qob#40.yob 2.qob#41.yob 2.qob#42.yob 2.qob#43.yob
+            2.qob#44.yob 2.qob#45.yob 2.qob#46.yob 2.qob#47.yob 2.qob#48.yob
+            2.qob#49b.yob 3.qob#40.yob 3.qob#41.yob 3.qob#42.yob 3.qob#43.yob
+            3.qob#44.yob 3.qob#45.yob 3.qob#46.yob 3.qob#47.yob 3.qob#48.yob
+            3.qob#49b.yob
+
+.   eststo column_6
+
+.   estat firststage
+
+  First-stage regression summary statistics
+  ─────────────┬────────────────────────────────────────────────────────────
+               │            Adjusted      Partial
+      Variable │   R-sq.       R-sq.        R-sq.   F(30,486875)  Prob > F
+  ─────────────┼────────────────────────────────────────────────────────────
+          educ │  0.0504      0.0504       0.0004       6.84913    0.0000
+  ─────────────┴────────────────────────────────────────────────────────────
+
+
+  Minimum eigenvalue statistic = 6.84913     
+
+  Critical Values                      # of endogenous regressors:    1
+  H0: Instruments are weak             # of excluded instruments:    30
+  ───────────────────────────────────┬─────────────────────────────────
+                                     │    5%     10%     20%     30%
+  2SLS relative bias                 │  21.42   11.32    6.09    4.29
+  ───────────────────────────────────┼─────────────────────────────────
+                                     │   10%     15%     20%     25%
+  2SLS size of nominal 5% Wald test  │  86.17   44.78   30.72   23.65
+  LIML size of nominal 5% Wald test  │   3.88    2.18    1.89    1.75
+  ───────────────────────────────────┴─────────────────────────────────
+
+
+.   estat overid
+
+  Tests of overidentifying restrictions:
+
+  Sargan (score) chi2(29)=  93.5624  (p = 0.0000)
+  Basmann chi2(29)       =  93.5706  (p = 0.0000)
+
+. regress lwklywge educ race smsa married ib49.yob ib9.region ageq ageqsq //7
+
+      Source │       SS           df       MS      Number of obs   =   486,926
+─────────────┼──────────────────────────────────   F(23, 486902)   =   3149.93
+       Model │  26267.5972        23  1142.06944   Prob > F        =    0.0000
+    Residual │  176536.145   486,902  .362570179   R-squared       =    0.1295
+─────────────┼──────────────────────────────────   Adj R-squared   =    0.1295
+       Total │  202803.743   486,925  .416498932   Root MSE        =    .60214
+
+────────────────────┬────────────────────────────────────────────────────────────────
+           lwklywge │ Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+────────────────────┼────────────────────────────────────────────────────────────────
+               educ │   .0520558   .0002971   175.21   0.000     .0514735    .0526382
+               race │  -.2107622   .0032214   -65.43   0.000     -.217076   -.2044484
+               smsa │  -.1418543   .0022876   -62.01   0.000     -.146338   -.1373705
+            married │   .2444055   .0022017   111.01   0.000     .2400903    .2487207
+                    │
+                yob │
+                40  │   .0875108   .0284969     3.07   0.002     .0316579    .1433638
+                41  │   .0789526   .0251245     3.14   0.002     .0297093    .1281959
+                42  │   .0697974   .0224299     3.11   0.002     .0258356    .1137592
+                43  │   .0668501   .0202619     3.30   0.001     .0271373    .1065629
+                44  │   .0472473   .0181292     2.61   0.009     .0117145      .08278
+                45  │   .0369685   .0158246     2.34   0.019     .0059527    .0679842
+                46  │   .0253141   .0129317     1.96   0.050    -.0000316    .0506598
+                47  │    .015208   .0098365     1.55   0.122    -.0040714    .0344873
+                48  │   .0042516   .0061205     0.69   0.487    -.0077443    .0162475
+                    │
+             region │
+       New England  │  -.0926402   .0043443   -21.32   0.000    -.1011548   -.0841256
+      Mid Atlantic  │  -.0143314   .0032691    -4.38   0.000    -.0207387   -.0079241
+East-North-Central  │   .0429411   .0031057    13.83   0.000     .0368541    .0490281
+West-North-Central  │   -.070033   .0039397   -17.78   0.000    -.0777548   -.0623113
+    South Atlantic  │  -.1050156   .0032101   -32.71   0.000    -.1113074   -.0987239
+East-South-Central  │  -.1202851   .0041857   -28.74   0.000    -.1284889   -.1120812
+West-South-Central  │   -.058082   .0036589   -15.87   0.000    -.0652533   -.0509108
+          Mountain  │  -.0675454   .0044882   -15.05   0.000    -.0763421   -.0587487
+                    │
+               ageq │   .1517973   .0379337     4.00   0.000     .0774484    .2261462
+             ageqsq │  -.0019453   .0005448    -3.57   0.000    -.0030131   -.0008774
+              _cons │   2.029773     .65369     3.11   0.002     .7485607    3.310985
+────────────────────┴────────────────────────────────────────────────────────────────
+
+.   eststo column_7
+
+. ivregress 2sls lwklywge (educ = ib4.qob#ib49.yob) race smsa married ib49.yob ib9.region ag
+> eq ageqsq //8
+note: 3.qob#48.yob omitted because of collinearity.
+note: 3.qob#49b.yob omitted because of collinearity.
+
+Instrumental-variables 2SLS regression            Number of obs   =    486,926
+                                                  Wald chi2(23)   =   41126.26
+                                                  Prob > chi2     =     0.0000
+                                                  R-squared       =     0.1160
+                                                  Root MSE        =     .60678
+
+────────────────────┬────────────────────────────────────────────────────────────────
+           lwklywge │ Coefficient  Std. err.      z    P>|z|     [95% conf. interval]
+────────────────────┼────────────────────────────────────────────────────────────────
+               educ │   .0778794   .0238719     3.26   0.001     .0310913    .1246675
+               race │  -.1786508   .0298591    -5.98   0.000    -.2371737    -.120128
+               smsa │   -.118195   .0219906    -5.37   0.000    -.1612958   -.0750942
+            married │   .2450111   .0022881   107.08   0.000     .2405264    .2494958
+                    │
+                yob │
+                40  │   .0694201   .0332307     2.09   0.037     .0042891     .134551
+                41  │   .0661282   .0279558     2.37   0.018     .0113359    .1209205
+                42  │   .0598051   .0244168     2.45   0.014     .0119491    .1076612
+                43  │    .061215   .0210718     2.91   0.004      .019915    .1025149
+                44  │   .0454745   .0183422     2.48   0.013     .0095245    .0814246
+                45  │   .0353133   .0160197     2.20   0.027     .0039152    .0667114
+                46  │   .0233468   .0131575     1.77   0.076    -.0024415    .0491351
+                47  │   .0134784   .0100404     1.34   0.179    -.0062004    .0331571
+                48  │   .0041175   .0061689     0.67   0.504    -.0079733    .0162083
+                    │
+             region │
+       New England  │  -.0842096   .0089382    -9.42   0.000    -.1017283    -.066691
+      Mid Atlantic  │  -.0019918   .0118723    -0.17   0.867    -.0252611    .0212775
+East-North-Central  │   .0635762   .0193291     3.29   0.001     .0256918    .1014606
+West-North-Central  │   -.059055   .0108965    -5.42   0.000    -.0804118   -.0376982
+    South Atlantic  │  -.0834619   .0201841    -4.14   0.000    -.1230221   -.0439017
+East-South-Central  │  -.0882407    .029919    -2.95   0.003     -.146881   -.0296005
+West-South-Central  │  -.0413585   .0158921    -2.60   0.009    -.0725064   -.0102106
+          Mountain  │  -.0667399   .0045836   -14.56   0.000    -.0757236   -.0577561
+                    │
+               ageq │   .1214942   .0473933     2.56   0.010     .0286051    .2143834
+             ageqsq │  -.0014596   .0007093    -2.06   0.040    -.0028497   -.0000694
+              _cons │   2.124466    .664537     3.20   0.001      .821997    3.426934
+────────────────────┴────────────────────────────────────────────────────────────────
+Endogenous: educ
+Exogenous:  race smsa married 40.yob 41.yob 42.yob 43.yob 44.yob 45.yob 46.yob
+            47.yob 48.yob 1.region 2.region 3.region 4.region 5.region 6.region
+            7.region 8.region ageq ageqsq 1.qob#40.yob 1.qob#41.yob 1.qob#42.yob
+            1.qob#43.yob 1.qob#44.yob 1.qob#45.yob 1.qob#46.yob 1.qob#47.yob
+            1.qob#48.yob 1.qob#49b.yob 2.qob#40.yob 2.qob#41.yob 2.qob#42.yob
+            2.qob#43.yob 2.qob#44.yob 2.qob#45.yob 2.qob#46.yob 2.qob#47.yob
+            2.qob#48.yob 2.qob#49b.yob 3.qob#40.yob 3.qob#41.yob 3.qob#42.yob
+            3.qob#43.yob 3.qob#44.yob 3.qob#45.yob 3.qob#46.yob 3.qob#47.yob
+
+.   eststo column_8
+
+.   estat firststage
+
+  First-stage regression summary statistics
+  ─────────────┬────────────────────────────────────────────────────────────
+               │            Adjusted      Partial
+      Variable │   R-sq.       R-sq.        R-sq.   F(28,486875)  Prob > F
+  ─────────────┼────────────────────────────────────────────────────────────
+          educ │  0.0504      0.0504       0.0002       2.73609    0.0000
+  ─────────────┴────────────────────────────────────────────────────────────
+
+
+  Minimum eigenvalue statistic = 2.73573     
+
+  Critical Values                      # of endogenous regressors:    1
+  H0: Instruments are weak             # of excluded instruments:    28
+  ───────────────────────────────────┬─────────────────────────────────
+                                     │    5%     10%     20%     30%
+  2SLS relative bias                 │  21.42   11.34    6.13    4.32
+  ───────────────────────────────────┼─────────────────────────────────
+                                     │   10%     15%     20%     25%
+  2SLS size of nominal 5% Wald test  │  81.40   42.37   29.12   22.43
+  LIML size of nominal 5% Wald test  │   3.86    2.20    1.92    1.77
+  ───────────────────────────────────┴─────────────────────────────────
+
+
+.   estat overid
+
+  Tests of overidentifying restrictions:
+
+  Sargan (score) chi2(27)=  50.5825  (p = 0.0039)
+  Basmann chi2(27)       =  50.5825  (p = 0.0039)
+</pre>
+<p>With the <em>ageq</em> and <em>ageqsq</em> variables in the
+regressions, the coefficient on the years of education in the 2SLS
+models are slightly higher than that of OLS models (columns 4 compared
+to 3 and 8 compared to 7). However, without age variables, the
+coefficient on <em>educ</em> is slightly higher in the OLS compared to
+2SLS.</p>
+<p>The coefficients on age-squared are negative in the regression
+outputs but they show up as positive on Table 6. Since we know the
+effects of age has a turning point, the negative value in the estimates
+make sense (retirement, less productive as you get old etc). AK also
+report the opposite sign for their <em>smsa</em> effects and the error
+may lie in the data we are using since being in a city commands a wage
+premium.</p>
+<h3 id="part-d-comparing-the-estimates">Part d: Comparing the
+estimates</h3>
+<h4 id="wald-estimate-in-part-b-compared-to-the-wald-estimates-in-angrist-and-kruegers-table-3">Wald
+estimate in Part B compared to the Wald estimates in Angrist and
+Krueger’s table 3</h4>
+<p>Table 3 shows Wald estimates for men in the cohort 1920s from the
+1970 Census (Panel A) as well as men in the 1930s cohort from the 1980
+Census (Panel B). Since we are using the 1980 Census, the comparison
+will be against panel B. The Wald’s estimate of the education varible in
+part b is -0.0098 with a standard error of 0.0265. This means that an
+increase in one year of education reduces the estimated weekly wage by
+0.98%. This is quite different from Panel B’s Wald estimated return to
+education coefficient of 0.1020 which suggests a positive return to an
+increase in education. The standard error is more similar, with a value
+of 0.0239. Additinoally, testing for weak instruments with the “estat
+firststage” command reveals that the instrument is not weak.</p>
+<h4 id="sls-estimate-with-three-birth-quarter-instruments-compared-to-the-2sls-estimates-with-birth-quarter-birth-year-instruments">2SLS
+estimate with three birth-quarter instruments compared to the 2SLS
+estimates with birth-quarter × birth-year instruments</h4>
+<p>The 2SLS coefficient on <em>educ</em> in part b with three
+birth-quarter instruments is -0.0612 with a standard error of 0.0257.
+The null hypothesis of weak instrument is rejected here (F-stat of
+28.95&gt;10). This means the non-interacted birth-quarter instrument is
+consistent. The 2SLS estimates with the interaction with birth-year
+instruments, however, cannot reject the null of weak instruments. All
+four columns of 2SLS estimates in table 6 outputs have an F-stat&lt;10,
+we fail to reject the null of weak instruments and conclude that they
+are weak instruments. Thus, Angrist and Krueger’s method of increasing
+the number of exclusions from 3 (three birth-quarters) to 29 (3 qob * 10
+years - 1) is not a good strategy.</p>
+<h4 id="testing-over-identifying-restrictions-rejected-in-the-models-with-three-birth-quarter-instruments-and-29-birth-quarterbirth-year-instruments">Testing
+over-identifying restrictions rejected in the models with three
+birth-quarter instruments and 29 birth-quarter/birth-year
+instruments</h4>
+<p>The over-identifying restrictions are rejected in the three
+birth-quarter instruments model, as well as all the four columns of 2SLS
+models in part c with 29 birth-quarter/birth-year instruments. We reject
+the null hypothesis that all the estimates of the excluded instrumental
+variables are equal. This means the instruments estimates are not equal
+and the IVs are not valid.</p>
+<h3 id="part-e-creating-a-table-of-estimates-from-part-b.">Part e:
+Creating a Table of Estimates from Part B.</h3>
+<p>Before creating a table of estimates, we should display a directory
+of the 11 saved regression with the following command to make sure that
+there are indeed 11 saved.</p>
+<pre class='stata'>. eststo dir 
+
+─────────────┬───────────────────────────────────────────────────────────────────────
+             │           Dependent  Number of        
+        Name │ Command    variable     param.  Title 
+─────────────┼───────────────────────────────────────────────────────────────────────
+         ols │ regress    lwklywge          2  Linear regression
+        wald │ ivregress  lwklywge          2  Instrumental-variables 2SLS regression
+      qob_iv │ ivregress  lwklywge         12  Instrumental-variables 2SLS regression
+    column_1 │ regress    lwklywge         12  Linear regression
+    column_2 │ ivregress  lwklywge         12  Instrumental-variables 2SLS regression
+    column_3 │ regress    lwklywge         14  Linear regression
+    column_4 │ ivregress  lwklywge         14  Instrumental-variables 2SLS regression
+    column_5 │ regress    lwklywge         24  Linear regression
+    column_6 │ ivregress  lwklywge         24  Instrumental-variables 2SLS regression
+    column_7 │ regress    lwklywge         26  Linear regression
+    column_8 │ ivregress  lwklywge         26  Instrumental-variables 2SLS regression
+─────────────┴───────────────────────────────────────────────────────────────────────
+</pre>
+<p>Now, the “esttab” command can produce a table displaying the three
+regressions in part b.</p>
+<pre class='stata'>. esttab ols wald qob_iv, ///
+> nodepvars nostar noomitted  alignment(r) ///
+> title("Estimates of the log-Wage Regression by OLS and TSLS") ///
+> mtitles(OLS Wald qob_iv) varwidth(24) /// 
+> b(4) se(4) stats (N r2, fmt(%9.0fc %4.3f)) ///
+> order(_cons educ *.yob) ///
+> coeflabels(_cons "constant" educ "Years of education" yob "Year-of-birth dummies") ///
+> indicate("Birth-year dummies = *.yob") /// 
+> nonotes addnotes("Sources:~U.S. Census, 1980, and Birth Cohorts 1940-1949")
+
+Estimates of the log-Wage Regression by OLS and TSLS
+───────────────────────────────────────────────────────────────
+                                  (1)          (2)          (3)
+                                  OLS         Wald       qob_iv
+───────────────────────────────────────────────────────────────
+constant                       5.0452       5.9308       6.5095
+                             (0.0042)     (0.3599)     (0.3535)
+
+Years of education             0.0554      -0.0098      -0.0612
+                             (0.0003)     (0.0265)     (0.0257)
+
+Birth-year dummies                 No           No          Yes
+───────────────────────────────────────────────────────────────
+N                             486,926      486,926      486,926
+r2                              0.066            .            .
+───────────────────────────────────────────────────────────────
+Sources:~U.S. Census, 1980, and Birth Cohorts 1940-1949
+</pre>
+<p>To write the regression table to a tex file, we make some changes to
+the previous block of command which will allow us to upload the file in
+Overleaf and produce nice looking tables.</p>
+<pre class='stata'>. esttab ols wald qob_iv using results/Exercise_5_table_a_Philippou.tex, ///
+> nodepvars nostar noomitted booktabs ///
+> alignment(D{.}{.}{-1}) replace ///
+> title("Estimates of the log-Wage Regression by OLS and TSLS") ///
+> mtitles(OLS Wald "4 Birth-quarters") varwidth(24) /// 
+> b(4) se(4) stats(N r2, fmt(%9.0fc %4.3f) labels("\$N\$" "\$R^2\$")) ///
+> order(_cons educ *.yob) ///
+> coeflabels(_cons "Constant" educ "Years of education" yob "Year-of-birth dummies") /// 
+> indicate("Birth-year dummies = *.yob" , labels(\checkmark \text{})) ///
+> nonotes addnotes("Sources:~U.S. Census, 1980, and Birth Cohorts 1940-1949")
+(output written to results/Exercise_5_table_a_Philippou.tex)
+</pre>
+<h3 id="part-f-reproducing-angrist-and-kruegers-table-6.">Part f:
+Reproducing Angrist and Krueger’s Table 6.</h3>
+<p>Finally, we reproduce parts of AK’s table 6 and write it to a tex
+file.</p>
+<pre class='stata'>. esttab column_1 column_2 column_3 column_4, ///
+> nodepvars nostar obslast noomitted nobaselevels varwidth(24) alignment(r) ///
+> title("OLS and TSLS Estimates of the Return to Education for Men Born 1940-1949: 1980 Cens
+> us") ///
+> mtitles(OLS TSLS OLS TSLS) ///
+> b(4) se(4) stats(r2, fmt(%4.3f) labels("R2")) /// 
+> coeflabels(_cons "Constant" educ "Years of education" race "Race(1 = black)" smsa " SMSA(1
+>  = center city)" ///
+> married "Married(1 = married)"yob "9 Year-of-birth dummies" ageq "Age" ageqsq "Age-squared
+> ") /// 
+> order(_cons educ race smsa married *.yob ageq ageqsq) ///
+> indicate("9 Year-of-birth dummies = *.yob")
+
+OLS and TSLS Estimates of the Return to Education for Men Born 1940-1949: 1980 Census
+────────────────────────────────────────────────────────────────────────────
+                                  (1)          (2)          (3)          (4)
+                                  OLS         TSLS          OLS         TSLS
+────────────────────────────────────────────────────────────────────────────
+Constant                       4.8788       4.9069       1.5622       1.7886
+                             (0.0048)     (0.1893)     (0.6709)     (0.6949)
+
+Years of education             0.0573       0.0553       0.0573       0.0948
+                             (0.0003)     (0.0138)     (0.0003)     (0.0223)
+
+Race(1 = black)                                                             
+                                                                            
+
+ SMSA(1 = center city)                                                      
+                                                                            
+
+Married(1 = married)                                                        
+                                                                            
+
+Age                                                      0.1800       0.1325
+                                                       (0.0389)     (0.0486)
+
+Age-squared                                             -0.0023      -0.0016
+                                                       (0.0006)     (0.0007)
+
+9 Year-of-birth dummies           Yes          Yes          Yes          Yes
+────────────────────────────────────────────────────────────────────────────
+R2                              0.083        0.083        0.083        0.053
+────────────────────────────────────────────────────────────────────────────
+Standard errors in parentheses
+</pre>
+<p>The table should be as similar to the one on AK’s paper as much as
+possible, so we make sure the title, the decimal points, and the labels
+of variables are the same.</p>
+<pre class='stata'>. esttab column_1 column_2 column_3 column_4 using results/Exercise_5_table_b_Philippou.tex,
+>  ///
+> noconstant nodepvars nostar obslast noomitted nobaselevels varwidth(24) booktabs ///
+> alignment(D{.}{.}{-1}) replace ///
+> title("OLS and TSLS Estimates of the Return to Education for Men Born 1940-1949: 1980 Cens
+> us") ///
+> mtitles(OLS TSLS OLS TSLS) ///
+> b(4) se(4) stats(r2, fmt(%4.3f) labels("\$R^2\$")) /// 
+> coeflabels(educ "Years of education" race "Race(1 = black)" smsa " SMSA(1 = center city)" 
+> ///
+> married "Married(1 = married)" yob "9 Year-of-birth dummies" ageq "Age" ageqsq "Age-square
+> d") /// 
+> order(educ educ race smsa married *.yob ageq ageqsq) ///
+> indicate("9 Year-of-birth dummies = *.yob" , labels(\text{yes} \text{no})) ///
+> nonotes addnotes("Standard errors are in parentheses. Sample size is 486,926." ///
+> "Instruments are a full set of quarter-of-birth times year-of-birth" "interactions. Sample
+>  consists of males born in the United States." ///
+> "The sample is drawn from the 5 percent samples of the 1980 Census.""The dependent variabl
+> e is the log of weekly earnings." ///
+> "Age and age-squared are measured in quarters of years. Each equation also includes an int
+> ercept.")
+(output written to results/Exercise_5_table_b_Philippou.tex)
+</pre>
+</body>
+</html>
